@@ -16,8 +16,9 @@ Statisch dashboard (geen server nodig) dat draait op GitHub Pages.
 ## Gebruik
 - **Nieuwe medewerker**: eigen scherm met alle velden; alleen de naam is verplicht.
 - **Dubbelen**: bij uploaden worden medewerkers die al in het register staan (zelfde ID-/paspoortnummer, of zelfde naam en geboortedatum) niet overgenomen. Bijwerken kan met het vinkje in het importvenster.
-- **Excel uploaden**: het bestand moet dezelfde indeling hebben als het sjabloon (koppen in rij 1–4, gegevens vanaf rij 5, kolom A = `Company`). Slepen naar het venster werkt ook.
+- **Excel uploaden**: het bestand moet dezelfde indeling hebben als het sjabloon (zelfde kolommen als `Map1_Rev.xlsx` (A t/m AO, met Kewazo ladderlift in kolom Z), kolom A = `Company`. De oude indeling zonder Kewazo-kolom wordt ook herkend). Slepen naar het venster werkt ook.
 - **Excel downloaden**: opgemaakt bestand met dezelfde kolommen, kleuren die in Excel zelf meelopen met de datum van vandaag, en een tabblad *Meldingen*. Dit bestand kan weer worden geüpload.
+- **Taal**: de knop EN/NL rechtsboven wisselt tussen Nederlands en Engels; de keuze wordt onthouden.
 - **Instellingen**: termijnen (standaard 30 en 90 dagen) en welke kolommen als vervaldatum worden bewaakt.
 
 ## Privacy

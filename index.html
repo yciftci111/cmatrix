@@ -11,13 +11,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f2f4f5; --panel:#fff; --ink:#141b1f; --slate:#2b363d; --muted:#5f6d76; --line:#dde2e5;
-  --green:#1f8f6b; --green-d:#17735a; --green-l:#e3f3ed;
+  --bg:#f2f4f5; --panel:#fff; --ink:#141b1f; --slate:#2b363d; --muted:#66737c; --line:#dde2e5; --field:#c9d1d6;
+  --green:#1f8f6b; --green-d:#17735a; --green-l:#35b48b;
   --exp-bg:#fbdcdc; --exp-fg:#9b1c1c; --exp:#c62828;
   --warn-bg:#ffe2c2; --warn-fg:#8a4300; --warn:#e07a00;
   --soon-bg:#fff3bf; --soon-fg:#6b5300; --soon:#c9a100;
   --ok-bg:#d9f0df; --ok-fg:#1c5e33; --ok:#2e8b4f;
   --cond:"Barlow Condensed","Arial Narrow","Roboto Condensed",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Consolas,"Liberation Mono",monospace;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -26,33 +27,35 @@ button,input,select{font:inherit;color:inherit}
 a{color:inherit}
 /* kop */
 header.top{background:var(--ink);color:#fff;border-bottom:3px solid var(--green);position:sticky;top:0;z-index:20}
-.bar{max-width:1500px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:22px;min-height:68px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.bar{max-width:1500px;margin:0 auto;padding:6px 24px;display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
 .brand img{height:42px;width:auto;display:block}
 .brand .wm{font-family:var(--cond);text-transform:uppercase;line-height:1}
 .brand .wm b{display:block;font-size:24px;font-weight:700;letter-spacing:1.5px}
-.brand .wm span{display:block;font-size:11.5px;letter-spacing:3px;color:#35b48b;margin-top:4px;font-weight:600}
-nav{display:flex;gap:2px;align-self:stretch;margin-right:auto}
-nav a{font-family:var(--cond);text-transform:uppercase;letter-spacing:1.2px;font-weight:600;font-size:15.5px;text-decoration:none;color:#b9c4ca;padding:0 14px;display:flex;align-items:center;border-bottom:3px solid transparent;margin-bottom:-3px}
-nav a:hover{color:#fff}
-nav a.on{color:#fff;border-bottom-color:#fff;background:rgba(255,255,255,.06)}
-.acts{display:flex;gap:8px;padding:10px 0}
-.btn{font-family:var(--cond);text-transform:uppercase;letter-spacing:1.1px;font-weight:600;font-size:15px;border:1.5px solid var(--line);background:#fff;border-radius:3px;padding:8px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;text-decoration:none;color:var(--ink)}
-.btn:hover{border-color:#aab4ba}
-.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,tr:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.brand .wm span{display:block;font-size:11.5px;letter-spacing:3px;color:var(--green-l);margin-top:4px;font-weight:600}
+nav{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+nav a,nav button.nl{font-family:var(--cond);text-transform:uppercase;letter-spacing:1.3px;font-weight:600;font-size:16px;text-decoration:none;color:#c3ccd1;padding:8px 13px;display:inline-flex;align-items:center;gap:8px;border:2px solid transparent;background:none;cursor:pointer;border-radius:2px}
+nav a:hover,nav button.nl:hover{color:#fff}
+nav a.on{color:#fff;border-color:var(--green)}
+nav .badge{background:var(--slate);color:#fff;border-radius:20px;min-width:22px;height:22px;display:inline-grid;place-items:center;font:600 12px var(--mono);padding:0 6px;letter-spacing:0}
+nav .lang{font:700 14px var(--cond);letter-spacing:1.5px;border:1.5px solid rgba(255,255,255,.4);background:none;color:#fff;border-radius:2px;padding:6px 11px;cursor:pointer;margin-left:10px}
+nav .lang:hover{background:rgba(255,255,255,.12)}
+.btn{font-family:var(--cond);text-transform:uppercase;letter-spacing:1.1px;font-weight:600;font-size:15px;border:1.5px solid var(--ink);background:#fff;border-radius:2px;padding:8px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.btn:hover{background:#eef1f2}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,tr:focus-visible,nav button:focus-visible{outline:2px solid var(--green-l);outline-offset:2px}
 .btn.primary{background:var(--green);border-color:var(--green);color:#fff}
 .btn.primary:hover{background:var(--green-d);border-color:var(--green-d)}
-.btn.ghost{background:transparent;border-color:rgba(255,255,255,.4);color:#fff}
-.btn.ghost:hover{background:rgba(255,255,255,.1)}
-.btn.danger{color:var(--exp-fg);border-color:#e3b4b4}
+.btn.danger{color:var(--exp-fg);border-color:#d79a9a}
 .btn.small{padding:5px 11px;font-size:13.5px}
-main{max-width:1500px;margin:0 auto;padding:26px 24px 90px}
-.ph{display:flex;align-items:flex-end;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+main{max-width:1500px;margin:0 auto;padding:26px 24px 96px}
+.ph{display:flex;align-items:flex-end;gap:10px;margin-bottom:18px;flex-wrap:wrap}
 .ph .t{margin-right:auto}
-.eyebrow{font-family:var(--cond);text-transform:uppercase;letter-spacing:2.5px;font-size:12.5px;color:var(--green);font-weight:600;display:flex;align-items:center;gap:10px}
-.eyebrow::before{content:"";width:26px;height:2px;background:var(--green)}
-h1{font-family:var(--cond);text-transform:uppercase;font-size:34px;line-height:1.05;margin:6px 0 0;letter-spacing:.5px}
+.eyebrow{font-family:var(--cond);text-transform:uppercase;letter-spacing:2.5px;font-size:13px;color:var(--green);font-weight:600}
+h1{font-family:var(--cond);text-transform:uppercase;font-size:38px;line-height:1.05;margin:4px 0 0;letter-spacing:.5px}
 .ph p{margin:4px 0 0;color:var(--muted)}
+.chip{font:13px var(--mono);background:#fff;border:1px solid var(--line);padding:7px 12px;border-radius:2px;white-space:nowrap}
+.chip.exp{background:var(--exp-bg);color:var(--exp-fg);border-color:#efb1b1}.chip.warn{background:var(--warn-bg);color:var(--warn-fg);border-color:#f3c58f}
+.chip.soon{background:var(--soon-bg);color:var(--soon-fg);border-color:#e6d07a}.chip.ok{background:var(--ok-bg);color:var(--ok-fg);border-color:#b5dcc0}
 .banner{padding:12px 16px;margin-bottom:16px;display:flex;gap:12px;align-items:center;font-weight:600;border-left:5px solid}
 .banner.exp{background:var(--exp-bg);color:var(--exp-fg);border-color:var(--exp)}
 .banner.warn{background:var(--warn-bg);color:var(--warn-fg);border-color:var(--warn)}
@@ -60,69 +63,77 @@ h1{font-family:var(--cond);text-transform:uppercase;font-size:34px;line-height:1
 .banner.demo{background:#e8edf0;color:var(--slate);border-color:#8b9aa3;font-weight:500}
 .banner .btn{margin-left:auto}
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
-.kpi{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--slate);padding:14px 16px;text-align:left;cursor:pointer;border-radius:3px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--slate);padding:14px 16px;text-align:left;cursor:pointer;border-radius:2px}
 .kpi:hover{border-color:#aab4ba}
-.kpi .l{font-family:var(--cond);color:var(--muted);font-size:13.5px;text-transform:uppercase;letter-spacing:1.5px;font-weight:600}
-.kpi .n{font-family:var(--cond);font-size:44px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
+.kpi .l{font-family:var(--cond);color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:1.5px;font-weight:600}
+.kpi .n{font-family:var(--cond);font-size:46px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
 .kpi .s{color:var(--muted);font-size:13.5px}
 .kpi.exp{border-top-color:var(--exp)} .kpi.exp .n{color:var(--exp-fg)}
 .kpi.warn{border-top-color:var(--warn)} .kpi.warn .n{color:var(--warn-fg)}
 .kpi.soon{border-top-color:var(--soon)} .kpi.soon .n{color:var(--soon-fg)}
 .kpi.ok{border-top-color:var(--ok)} .kpi.ok .n{color:var(--ok-fg)}
 .cols{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(280px,1fr);gap:16px;align-items:start}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:3px;overflow:hidden}
-.card>h2{font-family:var(--cond);text-transform:uppercase;letter-spacing:1.5px;margin:0;padding:12px 16px;font-size:16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
-.card>h2 .count{background:var(--bg);border-radius:20px;padding:1px 9px;font-size:13px;color:var(--muted);letter-spacing:0}
-.alerts{max-height:520px;overflow:auto}
-.alert{display:grid;grid-template-columns:118px minmax(130px,1.1fr) minmax(150px,1.5fr) 104px 150px;gap:12px;align-items:center;padding:9px 16px;border:0;border-bottom:1px solid #eef0f1;cursor:pointer;width:100%;background:none;text-align:left}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.card>h2,.panel>h2{font-family:var(--cond);text-transform:uppercase;letter-spacing:1.2px;font-size:20px;font-weight:700;margin:0}
+.card>h2{padding:16px 20px 0;display:flex;align-items:center;gap:10px}
+.card>h2::after{content:"";display:none}
+.card>h2+*{border-top:1.5px solid var(--ink);margin:10px 20px 0}
+.card>h2 .count{background:var(--bg);border-radius:20px;padding:1px 9px;font:600 12px var(--mono);color:var(--muted);letter-spacing:0}
+.alerts{max-height:520px;overflow:auto;margin-bottom:8px!important}
+.alert{display:grid;grid-template-columns:118px minmax(130px,1.1fr) minmax(150px,1.5fr) 104px 150px;gap:12px;align-items:center;padding:9px 0;border:0;border-bottom:1px solid #eef0f1;cursor:pointer;width:100%;background:none;text-align:left}
 .alert:hover{background:#f6f9f8}
 .alert .who small{color:var(--muted);display:block}
 .alert .dt,.alert .days{white-space:nowrap}.alert .days{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
-.pill{display:inline-block;border-radius:3px;padding:2px 9px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.pill{display:inline-block;border-radius:2px;padding:2px 9px;font-size:12.5px;font-weight:700;white-space:nowrap}
 .pill.exp,td .d.exp{background:var(--exp-bg);color:var(--exp-fg)}
 .pill.warn,td .d.warn{background:var(--warn-bg);color:var(--warn-fg)}
 .pill.soon,td .d.soon{background:var(--soon-bg);color:var(--soon-fg)}
 .pill.ok,td .d.ok{background:var(--ok-bg);color:var(--ok-fg)}
 .pill.none{background:#eceff1;color:var(--muted)}
-.mini{width:100%;border-collapse:collapse;font-size:14px}
-.mini th,.mini td{padding:8px 16px;border-bottom:1px solid #eef0f1;text-align:right;white-space:nowrap}
+.mini{border-collapse:collapse;font-size:14px;width:calc(100% - 40px);margin-bottom:10px!important}
+.mini th,.mini td{padding:8px 0 8px 12px;border-bottom:1px solid #eef0f1;text-align:right;white-space:nowrap}
 .mini th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
-.mini th:first-child,.mini td:first-child{text-align:left;white-space:normal}
+.mini th:first-child,.mini td:first-child{text-align:left;white-space:normal;padding-left:0}
 .mini .x{color:var(--exp-fg);font-weight:700}.mini .w{color:var(--warn-fg);font-weight:700}
-.quick{padding:14px 16px;display:grid;gap:8px}
+.quick{padding:14px 0 18px;display:grid;gap:8px}
 .quick .btn{justify-content:center}
-.toolbar{display:flex;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center}
-.toolbar input[type=search],.toolbar select{border:1px solid var(--line);border-radius:3px;padding:8px 10px;background:#fff}
+.card.wide>.toolbar{margin:0;border-top:0;border-bottom:1px solid var(--line)}
+.toolbar{display:flex;gap:10px;padding:12px 16px;flex-wrap:wrap;align-items:center}
+.toolbar input[type=search],.toolbar select{border:1px solid var(--field);border-radius:2px;padding:8px 10px;background:#fff}
 .toolbar input[type=search]{min-width:240px;flex:1;max-width:380px}
 .tablewrap{overflow:auto;max-height:calc(100vh - 300px);min-height:240px}
 table.big{border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:100%}
 .big th,.big td{padding:6px 10px;border-bottom:1px solid #eceff0;border-right:1px solid #f1f3f4;white-space:nowrap;text-align:left}
 .big thead th{position:sticky;background:#e9eef0;z-index:2;font-weight:600;font-size:12.5px;color:#33424a}
-.big thead tr.g th{top:0;background:var(--slate);color:#fff;text-align:center;letter-spacing:1.5px;text-transform:uppercase;font-family:var(--cond);font-size:13px;height:30px}
+.big thead tr.g th{top:0;background:var(--slate);color:#fff;text-align:center;letter-spacing:1.5px;text-transform:uppercase;font-family:var(--cond);font-size:13.5px;height:30px}
 .big thead tr.c th{top:30px;vertical-align:bottom;white-space:normal;min-width:88px;max-width:150px;line-height:1.25}
 .big th.stick,.big td.stick{position:sticky;left:0;z-index:3;border-right:2px solid var(--line)}
 .big thead th.stick{z-index:5}
-.big td.stick{background:#fff;min-width:230px}
+.big td.stick{background:#fff;min-width:240px}
 .big tbody tr{cursor:pointer}
 .big tbody tr:hover td{background:#f3f9f6}
 .big td.stick b{display:block}
 .big td.stick small{color:var(--muted)}
 .big td.stick .pill{float:right;margin-left:8px}
-td .d{display:inline-block;border-radius:3px;padding:1px 8px;font-variant-numeric:tabular-nums;font-weight:600}
+td .d{display:inline-block;border-radius:2px;padding:1px 8px;font-variant-numeric:tabular-nums;font-weight:600}
 td.dt,.dt{font-variant-numeric:tabular-nums}
 .legend{display:flex;gap:14px;flex-wrap:wrap;padding:10px 16px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
 .empty{padding:60px 20px;text-align:center}
-.empty h2{font-family:var(--cond);text-transform:uppercase;margin:0 0 6px;font-size:28px;display:block;border:0}
-.empty p{color:var(--muted);max-width:560px;margin:0 auto 20px}
+.empty h2{font-family:var(--cond);text-transform:uppercase;margin:0 0 6px;font-size:28px;display:block;padding:0}
+.empty h2+*{border:0;margin:0 auto 20px}
+.empty p{color:var(--muted);max-width:560px}
 .empty .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-/* formulier */
-.form{display:grid;gap:16px}
-.form .card{overflow:visible}
-.form .card>h2 .num{background:var(--green);color:#fff;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:14px;letter-spacing:0}
-.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px 16px;padding:16px}
-.fields label{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;font-size:13px;color:var(--muted);font-weight:500}
+/* formulier: zelfde opbouw als het keuringsformulier */
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:22px 20px 24px}
+.panel>h2{padding-bottom:12px;border-bottom:1.5px solid var(--ink);margin-bottom:18px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}
+.fields label{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.fields label.full{grid-column:1/-1}
+.fields label i{font-style:normal;font-weight:400;color:var(--muted)}
 .fields label .req{color:var(--exp)}
-.fields input{border:1px solid #cfd6da;border-radius:3px;padding:8px 10px;color:var(--ink);background:#fff;font-size:15px}
+.fields input{border:1px solid var(--field);border-radius:2px;padding:9px 10px;color:var(--ink);background:#fff;font-size:15px;font-weight:400;width:100%}
+.fields input::placeholder{color:#9aa5ac}
 .fields input.exp{border-color:var(--exp);background:var(--exp-bg)}
 .fields input.warn{border-color:var(--warn);background:var(--warn-bg)}
 .fields input.soon{border-color:var(--soon);background:var(--soon-bg)}
@@ -131,28 +142,28 @@ td.dt,.dt{font-variant-numeric:tabular-nums}
 .savebar>div{max-width:1500px;margin:0 auto;padding:12px 24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .savebar .hint{color:var(--muted);font-size:13px;margin-right:auto}
 footer{color:var(--muted);font-size:13px;margin-top:20px;text-align:center}
-dialog{border:0;border-radius:4px;padding:0;width:min(760px,94vw);max-height:90vh;box-shadow:0 20px 60px rgba(0,0,0,.35);color:var(--ink)}
+dialog{border:0;border-radius:3px;padding:0;width:min(780px,94vw);max-height:90vh;box-shadow:0 20px 60px rgba(0,0,0,.35);color:var(--ink)}
 dialog::backdrop{background:rgba(15,22,26,.55)}
 dialog form{display:flex;flex-direction:column;max-height:90vh}
-dialog header{padding:14px 20px;border-bottom:1px solid var(--line)}
-dialog header h3{font-family:var(--cond);text-transform:uppercase;letter-spacing:1px;margin:0;font-size:20px}
+dialog header{padding:16px 20px 12px;margin:0 0;border-bottom:1.5px solid var(--ink)}
+dialog header h3{font-family:var(--cond);text-transform:uppercase;letter-spacing:1px;margin:0;font-size:22px}
 dialog .body{padding:8px 20px 18px;overflow:auto}
 dialog .foot{padding:12px 20px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 dialog fieldset{border:0;padding:0;margin:16px 0 0}
-dialog legend{font-family:var(--cond);font-weight:600;font-size:13.5px;text-transform:uppercase;letter-spacing:1.5px;color:var(--green);padding:0;margin-bottom:8px}
-dialog .fields{padding:0}
-.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:5px 12px}
+dialog legend{font-family:var(--cond);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:1.5px;color:var(--green);padding:0;margin-bottom:8px}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:5px 12px}
 .checks label,.chk{display:flex;gap:8px;align-items:center;font-size:14px}
 .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
-.sum div{border:1px solid var(--line);border-top:4px solid var(--slate);padding:10px 12px;border-radius:3px}
+.sum div{border:1px solid var(--line);border-top:4px solid var(--slate);padding:10px 12px;border-radius:2px}
 .sum b{font-family:var(--cond);font-size:32px;display:block;line-height:1.1}
 .sum .new{border-top-color:var(--green)} .sum .dup{border-top-color:var(--soon)}
 .duplist{margin:6px 0 12px;padding-left:18px;color:var(--muted);font-size:14px;max-height:150px;overflow:auto}
-.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:3px;z-index:99;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:90vw;border-left:4px solid var(--green)}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:2px;z-index:99;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:90vw;border-left:4px solid var(--green)}
 .toast.err{border-left-color:var(--exp);background:#5b1515}
-body.drag::after{content:"Laat het Excel-bestand hier los";position:fixed;inset:12px;border:3px dashed var(--green);border-radius:8px;background:rgba(31,143,107,.14);display:grid;place-items:center;font:700 26px var(--cond);text-transform:uppercase;letter-spacing:1px;color:var(--ink);z-index:50;pointer-events:none}
-@media (max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.alert{grid-template-columns:1fr 1fr}.alert .days{text-align:left}main{padding:16px 14px 90px}.bar{padding:6px 14px;gap:10px}nav{order:3;width:100%;min-height:42px}}
-@media print{header.top{position:static}.acts,nav,.toolbar,footer,.banner.demo,.savebar,.quick{display:none}.tablewrap,.alerts{max-height:none;overflow:visible}body{background:#fff}}
+body.drag::after{content:attr(data-drop);position:fixed;inset:12px;border:3px dashed var(--green);border-radius:6px;background:rgba(31,143,107,.14);display:grid;place-items:center;font:700 26px var(--cond);text-transform:uppercase;letter-spacing:1px;color:var(--ink);z-index:50;pointer-events:none}
+@media (max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}.cols,.form{grid-template-columns:1fr}.alert{grid-template-columns:1fr 1fr}.alert .days{text-align:left}main{padding:16px 14px 96px}.bar{padding:6px 14px}}
+@media (max-width:520px){.fields{grid-template-columns:1fr}}
+@media print{header.top{position:static}nav,.toolbar,footer,.banner.demo,.savebar,.quick,.ph .btn{display:none}.tablewrap,.alerts{max-height:none;overflow:visible}body{background:#fff}}
 </style>
 <script>function loadXlsxCdn(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';document.head.appendChild(s);}
 /* Logo: eerst het lokale bestand, anders van de Northguard-site, anders verbergen */
@@ -161,83 +172,168 @@ function logoErr(i){var r='https://yciftci111.github.io/northguardcom/shield-ins
 </head>
 <body>
 <header class="top"><div class="bar">
-  <a class="brand" href="#/" aria-label="Northguard Inspection – dashboard">
+  <a class="brand" href="#/" aria-label="Northguard Inspection">
     <img id="logo" src="shield-inspection.png" alt="" onerror="logoErr(this)">
     <span class="wm"><b>Northguard</b><span>Inspection</span></span>
   </a>
-  <nav id="nav" aria-label="Hoofdmenu">
-    <a href="#/" data-v="dashboard">Dashboard</a>
-    <a href="#/medewerkers" data-v="medewerkers">Medewerkers</a>
-    <a href="#/nieuw" data-v="nieuw">Nieuwe medewerker</a>
-  </nav>
-  <div class="acts">
-    <button class="btn ghost" id="bSettings">Instellingen</button>
-    <button class="btn ghost" id="bUpload">Excel uploaden</button>
-    <button class="btn primary" id="bDownload">Excel downloaden</button>
-  </div>
+  <nav id="nav"></nav>
   <input type="file" id="file" accept=".xlsx" hidden>
 </div></header>
 <main id="app"></main>
-
 <dialog id="dlgSet"><form method="dialog" id="fSet"></form></dialog>
-<dialog id="dlgImp"><form method="dialog">
-  <header><h3>Excel importeren</h3></header>
-  <div class="body" id="impBody"></div>
-  <div class="foot">
-    <button class="btn" value="cancel">Annuleren</button>
-    <button class="btn primary" value="go">Importeren</button>
-  </div>
-</form></dialog>
+<dialog id="dlgImp"><form method="dialog" id="fImp"></form></dialog>
 
 <script>
 "use strict";
-/* ---------- Kolomdefinitie: zelfde volgorde als het Excel-bestand (A t/m AN) ---------- */
-// t: text | date (geen bewaking) | any (tekst of datum) | exp (vervaldatum, standaard bewaakt)
+/* ---------- Kolomdefinitie: zelfde volgorde als het Excel-bestand (A t/m AO) ---------- */
+// [groep, type, label EN, label NL, toevoeging]   type: text | date | any (tekst of datum) | exp (vervaldatum, standaard bewaakt)
 const DEF = [
- ['Persoonsgegevens','Company','text'],['Persoonsgegevens','Present','text'],['Persoonsgegevens','Name','text'],['Persoonsgegevens','Family name','text'],
- ['Persoonsgegevens','Job','text'],['Persoonsgegevens','Date of birth','date'],['Persoonsgegevens','Id / passport','text'],
- ['VCA & rijbewijs','VCA certificate','any'],['VCA & rijbewijs','VCA certificate – expires on','exp'],['VCA & rijbewijs','Driving license','any'],
- ['VCA & rijbewijs','VCA – planned','any'],['VCA & rijbewijs','VCA – done','any'],
- ['Steigerbouw','Hulpmonteur Steigerbouw – done','any'],['Steigerbouw','Hulpmonteur – expire on','exp'],
- ['Steigerbouw','Monteur Steigerbouw – planned','any'],['Steigerbouw','Monteur – expire on','exp'],
- ['Steigerbouw','1e Monteur Steigerbouw – planned','any'],['Steigerbouw','1e Monteur – expire on','exp'],
- ['Steigerbouw','Voorman Steigerbouw – expire on','exp'],['Steigerbouw','Voorman Steigerbouw – expire on (2)','exp'],
- ['Certificaten','BHV – planned','any'],['Certificaten','BHV – valid up','exp'],
- ['Certificaten','Scaffolder inspector – valid up','exp'],['Certificaten','Forklift – valid up','exp'],
- ['Certificaten','Ladderlift – valid up','exp'],['Certificaten','Independent breathing system – valid up','exp'],
- ['Certificaten','Maskfittest – valid up','exp'],['Certificaten','Grounding – done','any'],
- ['Certificaten','Scaffold Acceptation – done','any'],
- ['Permits & documenten','A1 doc','exp'],['Permits & documenten','Permit Maker','any'],
- ['Permits & documenten','Permit Holder (VGHB 103) – expiration','exp'],
- ['Permits & documenten','PSMS Training','any'],['Permits & documenten','Safety Straat','any'],
- ['PBM','Harness – brand','text'],['PBM','Harness – serial','text'],['PBM','Harness – expire on','exp'],
- ['PBM','Double Lanyard – brand','text'],['PBM','Double Lanyard – serial','text'],['PBM','Double Lanyard – expire on','exp']
+ [0,'text','Company','Bedrijf'],[0,'text','Present','Aanwezig'],[0,'text','Name','Voornaam'],[0,'text','Family name','Achternaam'],
+ [0,'text','Job','Functie'],[0,'date','Date of birth','Geboortedatum'],[0,'text','Id / passport','ID / paspoort'],
+ [1,'any','VCA certificate','VCA-certificaat'],[1,'exp','VCA certificate','VCA-certificaat','exp'],[1,'any','Driving license','Rijbewijs'],
+ [1,'any','VCA','VCA','planned'],[1,'any','VCA','VCA','done'],
+ [2,'any','Hulpmonteur Steigerbouw','Hulpmonteur Steigerbouw','done'],[2,'exp','Hulpmonteur Steigerbouw','Hulpmonteur Steigerbouw','exp'],
+ [2,'any','Monteur Steigerbouw','Monteur Steigerbouw','planned'],[2,'exp','Monteur Steigerbouw','Monteur Steigerbouw','exp'],
+ [2,'any','1e Monteur Steigerbouw','1e Monteur Steigerbouw','planned'],[2,'exp','1e Monteur Steigerbouw','1e Monteur Steigerbouw','exp'],
+ [2,'exp','Voorman Steigerbouw','Voorman Steigerbouw','exp'],[2,'exp','Voorman Steigerbouw','Voorman Steigerbouw','exp2'],
+ [3,'any','BHV (Emergency Response Officer)','BHV','planned'],[3,'exp','BHV (Emergency Response Officer)','BHV','valid'],
+ [3,'exp','Scaffolder inspector','Steigerinspecteur','valid'],[3,'exp','Forklift','Heftruck','valid'],
+ [3,'exp','Ladderlift','Ladderlift','valid'],[3,'exp','Kewazo ladderlift','Kewazo ladderlift','valid'],
+ [3,'exp','Independent breathing system','Onafhankelijke adembescherming','valid'],
+ [3,'exp','Mask fit test','Maskerfittest','valid'],[3,'any','Grounding','Aarding','done'],[3,'any','Scaffold acceptation','Steigeracceptatie','done'],
+ [4,'exp','A1 doc','A1-document','exp'],[4,'any','Permit Maker','Permit Maker'],[4,'exp','Permit Holder (VGHB 103)','Permit Holder (VGHB 103)','exp'],
+ [4,'any','PSMS Training','PSMS-training'],[4,'any','Safety Straat','Safety Straat'],
+ [5,'text','Harness','Harnasgordel','brand'],[5,'text','Harness','Harnasgordel','serial'],[5,'exp','Harness','Harnasgordel','exp'],
+ [5,'text','Double lanyard','Dubbele vanglijn','brand'],[5,'text','Double lanyard','Dubbele vanglijn','serial'],[5,'exp','Double lanyard','Dubbele vanglijn','exp']
 ];
+const GROUP_NAMES = { nl: ['Persoonsgegevens', 'VCA & rijbewijs', 'Steigerbouw', 'Certificaten', 'Permits & documenten', 'PBM'],
+                      en: ['Personal details', 'VCA & driving licence', 'Scaffolding', 'Certificates', 'Permits & documents', 'PPE'] };
+const HINTS = { nl: { exp: 'vervalt op', exp2: 'vervalt op (2)', valid: 'geldig tot', planned: 'gepland', done: 'behaald', brand: 'merk', serial: 'serienummer' },
+                en: { exp: 'expires on', exp2: 'expires on (2)', valid: 'valid until', planned: 'planned', done: 'done', brand: 'brand', serial: 'serial no.' } };
+const FULL = { AL: 1, AO: 1 };   // velden over de volle breedte van het blok
 const letter = i => (i < 26 ? '' : String.fromCharCode(64 + Math.floor(i / 26))) + String.fromCharCode(65 + i % 26);
-const COLS = DEF.map((d, i) => ({ k: letter(i), i, g: d[0], l: d[1], t: d[2] }));
+const COLS = DEF.map((d, i) => ({ k: letter(i), i, g: d[0], t: d[1], en: d[2], nl: d[3], h: d[4] }));
 const COL = Object.fromEntries(COLS.map(c => [c.k, c]));
-const GROUPS = [...new Set(COLS.map(c => c.g))];
+const KEWAZO = 25;  // index van de kolom die in de herziene Excel is toegevoegd (Z)
 
-/* Originele koppen (rij 1-4) voor de Excel-export */
-const HEAD = {A1:'Company',B1:'Present',C1:'Name',D1:'Family name',E1:'Job',F1:'Date of birth',G1:'Id / passport',I1:'VCA certificat expires on..',K1:'VCA',M1:'Hulpmonteur Steigerbouw',N1:'expire on',O1:'Monteur Steigerbouw',P1:'expire on',Q1:'1e Monteur Steigerbouw',R1:'expire on',S1:'Voorman Steigerbouw',U1:'(BHV) Emergency Response Officer',W1:'Scaffolder inspector',X1:'Forklift expires on.',Y1:'Ladderlift',Z1:'Independent breathing system',AA1:'Maskfittest',AB1:'Grounding',AC1:'Scaffold Acceptation',AD1:'A1 doc',AE1:'Permit Maker',AF1:'Permit Holder',AG1:'PSMSTraining',AH1:'Safety Straat',AI1:'Harness',AL1:'Double Lanyard',H2:'VCA',J2:'Driving',S2:'(expire on)',AF2:'(VGHB 103 trained)',AI2:'Brand',AJ2:'Serial',AK2:'Expire on',AL2:'Brand',AM2:'Serial',AN2:'Expire on',H3:'certificate',J3:'license',AF3:'-Expiration-',K4:'planned',L4:'done',M4:'done',O4:'planned',P4:'done',Q4:'planned',R4:'done',U4:'planned',V4:'Valid up',W4:'Valid up',X4:'Valid up',Y4:'Valid up',Z4:'Valid up',AA4:'Valid up',AB4:'done',AC4:'done'};
-const MERGES = ['A1:A3','B1:B3','C1:C3','D1:D3','E1:E3','F1:F3','G1:G3','I1:I3','K1:L3','M1:M3','N1:N3','O1:O3','P1:P3','Q1:Q3','R1:R3','S1:T1','S2:T2','S3:T3','U1:V3','W1:W3','X1:X3','Y1:Y3','Z1:Z3','AA1:AA3','AB1:AB3','AC1:AC3','AD1:AD3','AE1:AE3','AG1:AG3','AH1:AH3','AI1:AK1','AL1:AN1'];
-const HEADER_ROWS = 4;
+/* Koppen voor de Excel-export: rij 4-6, zoals in Map1_Rev.xlsx. Rij 1-3 is het titelblok. */
+const HEAD = {A4:'Company',B4:'Present',C4:'Name',D4:'Family name',E4:'Job',F4:'Date of birth',G4:'Id / passport',I4:'VCA certificat expires on..',K4:'VCA',M4:'Hulpmonteur Steigerbouw',N4:'expire on',O4:'Monteur Steigerbouw',P4:'expire on',Q4:'1e Monteur Steigerbouw',R4:'expire on',S4:'Voorman Steigerbouw',U4:'(BHV) Emergency Response Officer',W4:'Scaffolder inspector',X4:'Forklift expires on.',Y4:'Ladderlift',Z4:'KEWAZO LADDERLIFT',AA4:'Independent breathing system',AB4:'Maskfittest',AC4:'Grounding',AD4:'Scaffold Acceptation',AE4:'A1 doc',AF4:'Permit Maker',AG4:'Permit Holder',AH4:'PSMSTraining',AI4:'Safety Straat',AJ4:'Harness',AM4:'Double Lanyard',H5:'VCA',J5:'Driving',S5:'(expire on)',AG5:'(VGHB 103 trained)',AJ5:'Brand',AK5:'Serial',AL5:'Expire on',AM5:'Brand',AN5:'Serial',AO5:'Expire on',H6:'certificate',J6:'license',AG6:'-Expiration-'};
+const MERGES = ['A4:A6','B4:B6','C4:C6','D4:D6','E4:E6','F4:F6','G4:G6','I4:I6','K4:L6','M4:M6','N4:N6','O4:O6','P4:P6','Q4:Q6','R4:R6','S4:T4','S5:T5','S6:T6','U4:V6','W4:W6','X4:X6','Y4:Y6','Z4:Z6','AA4:AA6','AB4:AB6','AC4:AC6','AD4:AD6','AE4:AE6','AF4:AF6','AH4:AH6','AI4:AI6','AJ4:AL4','AM4:AO4'];
+const H_TOP = 4, H_END = 6, DATA = 7;
+
+/* ---------- Teksten NL / EN ---------- */
+const pl = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const TXT = {
+ nl: {
+  title: 'Certificatenregister', dashboard: 'Dashboard', employees: 'Medewerkers', newEmp: 'Nieuwe medewerker', settings: 'Instellingen',
+  upload: 'Excel uploaden', download: 'Excel downloaden', template: 'Leeg sjabloon downloaden', drop: 'Laat het Excel-bestand hier los',
+  ref: d => `Peildatum ${d} · project Termisol`,
+  st: { exp: 'Verlopen', warn: 'Verloopt snel', soon: 'Binnenkort', ok: 'Geldig', none: 'Geen datum' },
+  emp: n => pl(n, 'medewerker', 'medewerkers'), comp: n => pl(n, 'bedrijf', 'bedrijven'),
+  days: d => d < 0 ? `${pl(-d, 'dag', 'dagen')} verlopen` : d === 0 ? 'verloopt vandaag' : `nog ${pl(d, 'dag', 'dagen')}`,
+  bExp: (n, p, w, wd) => `${n} ${n === 1 ? 'certificaat is' : 'certificaten zijn'} verlopen bij ${pl(p, 'medewerker', 'medewerkers')}${w ? ` · ${w} verlopen binnen ${wd} dagen` : ''}`,
+  bWarn: (n, d) => `${n} ${n === 1 ? 'certificaat verloopt' : 'certificaten verlopen'} binnen ${d} dagen`, bOk: 'Geen verlopen certificaten',
+  within: n => `Binnen ${n} dagen`, le: n => `≤ ${n} dagen`, leShort: n => `≤ ${n} d`, watched: 'bewaakte datums',
+  alerts: 'Meldingen', nothingSoon: n => `Niets dat binnen ${n} dagen verloopt.`,
+  perComp: 'Per bedrijf', thComp: 'Bedrijf', thEmp: 'Mdw.', noComp: '(geen bedrijf)', quick: 'Snel naar', allEmp: 'Alle medewerkers',
+  emptyT: 'Nog geen medewerkers', emptyP: 'Voeg zelf een medewerker toe, of upload het ingevulde Excel-bestand (zelfde indeling als het sjabloon). Slepen naar dit venster werkt ook.',
+  demo: 'Voorbeeld bekijken', demoB: 'Dit zijn fictieve voorbeeldgegevens.', demoX: 'Voorbeeld verwijderen',
+  listSub: n => `${pl(n, 'medewerker', 'medewerkers')} · klik op een rij om te bewerken`, search: 'Zoek op naam, bedrijf, functie of ID…',
+  allComp: 'Alle bedrijven', allSt: 'Alle statussen', sUrg: 'Sorteer: urgentie', sName: 'Sorteer: naam', sComp: 'Sorteer: bedrijf',
+  thEmployee: 'Medewerker', xOfY: (a, b) => `${a} van ${b}`, noRes: 'Geen resultaten', unknown: '(naam onbekend)',
+  editEyebrow: 'Medewerker bewerken', newSub: 'Alleen de naam is verplicht; de rest kan later worden aangevuld.', back: '← Terug naar overzicht', chipNew: 'Nieuw · nog niet opgeslagen',
+  reqHint: 'Voor- of achternaam is verplicht', del: 'Verwijderen', cancel: 'Annuleren', saveNext: 'Opslaan en volgende invoeren', save: 'Opslaan',
+  textOrDate: 'tekst of dd-mm-jjjj', nameReq: 'Vul een voor- of achternaam in.', saved: n => `${n} opgeslagen`, deleted: 'Verwijderd',
+  dupQ: n => `${n} staat al in het register met dezelfde naam of hetzelfde ID-nummer.\n\nToch als aparte medewerker opslaan?`,
+  delQ: n => `${n} verwijderen uit het register? Dit kan niet ongedaan worden gemaakt.`,
+  setTerms: 'Waarschuwingstermijnen', setOr: 'Oranje: verloopt binnen (dagen)', setYe: 'Geel: verloopt binnen (dagen)', setWatch: 'Kolommen waarvan de datum als vervaldatum wordt bewaakt',
+  setData: 'Gegevens', setClear: 'Alle gegevens uit deze browser wissen', setSaved: 'Instellingen opgeslagen',
+  clearQ: 'Alle medewerkers uit deze browser wissen? Dit kan niet ongedaan worden gemaakt. Download eerst het Excel als je een kopie wilt bewaren.',
+  impT: 'Excel importeren', impFile: 'Bestand', impRows: 'rijen in het bestand', impNew: 'nieuwe medewerkers', impDup: 'staan er al in',
+  impSkip: 'Deze worden <b>niet</b> overgenomen, omdat de naam of het ID-nummer al voorkomt:', impUpd: 'Bestaande medewerkers wél bijwerken met de ingevulde cellen uit dit Excel',
+  impGo: 'Importeren', more: n => `… en ${n} meer`, impOld: 'Dit bestand heeft de oude indeling zonder de kolom Kewazo ladderlift; de kolommen zijn automatisch goed gezet.',
+  rAdd: n => `${n} nieuw toegevoegd`, rUpd: n => `, ${n} bijgewerkt`, rSkip: n => `, ${n} overgeslagen (bestonden al)`,
+  eLib: 'De Excel-module is niet geladen. Controleer of exceljs.min.js naast index.html staat.', eXlsx: 'Kies een .xlsx-bestand (sla een .xls of .csv eerst in Excel op als .xlsx).',
+  eHead: 'Kolom A moet de kop "Company" hebben. Gebruik het sjabloon als uitgangspunt.', eRows: r => `Geen gegevensrijen gevonden onder de koppen (vanaf rij ${r}).`,
+  eImp: 'Importeren mislukt: ', eExp: 'Downloaden mislukt: ', eNoData: 'Er zijn nog geen gegevens om te downloaden. Het lege sjabloon staat onder Instellingen.', eStore: 'Opslaan in de browser lukt niet; download het Excel om niets kwijt te raken.',
+  okTpl: 'Sjabloon gedownload', okXls: 'Excel gedownload',
+  xlSheet: 'Personeel', xlAlerts: 'Meldingen', xlTitle: 'NORTHGUARD INSPECTION – Certificatenregister', xlATitle: 'NORTHGUARD INSPECTION – Meldingen certificaten & opleidingen',
+  xlSub: (d, w, s) => `Project Termisol · peildatum ${d} · rood = verlopen · oranje = verloopt binnen ${w} dagen · geel = binnen ${s} dagen`,
+  xlCols: ['Status', 'Bedrijf', 'Voornaam', 'Achternaam', 'Certificaat / opleiding', 'Vervaldatum', 'Termijn'], xlNone: 'Geen meldingen.', xlPage: 'Pagina &P van &N',
+  xlFile: d => `Northguard_certificatenregister_Termisol_${d}.xlsx`, xlTplFile: 'Northguard_sjabloon_certificaten.xlsx',
+  foot: 'Gegevens blijven in deze browser staan; er wordt niets naar GitHub of een server verstuurd. Download regelmatig het Excel als back-up.', changed: 'Laatst gewijzigd: ', other: 'EN', otherTitle: 'Switch to English'
+ },
+ en: {
+  title: 'Certificate register', dashboard: 'Dashboard', employees: 'Employees', newEmp: 'New employee', settings: 'Settings',
+  upload: 'Upload Excel', download: 'Download Excel', template: 'Download empty template', drop: 'Drop the Excel file here',
+  ref: d => `Reference date ${d} · project Termisol`,
+  st: { exp: 'Expired', warn: 'Expiring soon', soon: 'Upcoming', ok: 'Valid', none: 'No date' },
+  emp: n => pl(n, 'employee', 'employees'), comp: n => pl(n, 'company', 'companies'),
+  days: d => d < 0 ? `${pl(-d, 'day', 'days')} overdue` : d === 0 ? 'expires today' : `${pl(d, 'day', 'days')} left`,
+  bExp: (n, p, w, wd) => `${n} ${n === 1 ? 'certificate has' : 'certificates have'} expired for ${pl(p, 'employee', 'employees')}${w ? ` · ${w} expiring within ${wd} days` : ''}`,
+  bWarn: (n, d) => `${n} ${n === 1 ? 'certificate expires' : 'certificates expire'} within ${d} days`, bOk: 'No expired certificates',
+  within: n => `Within ${n} days`, le: n => `≤ ${n} days`, leShort: n => `≤ ${n} d`, watched: 'monitored dates',
+  alerts: 'Alerts', nothingSoon: n => `Nothing expiring within ${n} days.`,
+  perComp: 'By company', thComp: 'Company', thEmp: 'Empl.', noComp: '(no company)', quick: 'Quick links', allEmp: 'All employees',
+  emptyT: 'No employees yet', emptyP: 'Add an employee yourself, or upload the completed Excel file (same layout as the template). Dragging it onto this window also works.',
+  demo: 'View example', demoB: 'This is fictitious example data.', demoX: 'Remove example',
+  listSub: n => `${pl(n, 'employee', 'employees')} · click a row to edit`, search: 'Search by name, company, job or ID…',
+  allComp: 'All companies', allSt: 'All statuses', sUrg: 'Sort: urgency', sName: 'Sort: name', sComp: 'Sort: company',
+  thEmployee: 'Employee', xOfY: (a, b) => `${a} of ${b}`, noRes: 'No results', unknown: '(name unknown)',
+  editEyebrow: 'Edit employee', newSub: 'Only the name is required; the rest can be added later.', back: '← Back to list', chipNew: 'New · not saved yet',
+  reqHint: 'First or family name is required', del: 'Delete', cancel: 'Cancel', saveNext: 'Save and enter next', save: 'Save',
+  textOrDate: 'text or dd-mm-yyyy', nameReq: 'Enter a first or family name.', saved: n => `${n} saved`, deleted: 'Deleted',
+  dupQ: n => `${n} is already in the register with the same name or ID number.\n\nSave as a separate employee anyway?`,
+  delQ: n => `Delete ${n} from the register? This cannot be undone.`,
+  setTerms: 'Warning periods', setOr: 'Orange: expires within (days)', setYe: 'Yellow: expires within (days)', setWatch: 'Columns whose date is monitored as an expiry date',
+  setData: 'Data', setClear: 'Erase all data from this browser', setSaved: 'Settings saved',
+  clearQ: 'Erase all employees from this browser? This cannot be undone. Download the Excel first if you want to keep a copy.',
+  impT: 'Import Excel', impFile: 'File', impRows: 'rows in the file', impNew: 'new employees', impDup: 'already in the register',
+  impSkip: 'These will <b>not</b> be imported, because the name or ID number already exists:', impUpd: 'Do update existing employees with the filled-in cells from this Excel',
+  impGo: 'Import', more: n => `… and ${n} more`, impOld: 'This file uses the old layout without the Kewazo ladderlift column; the columns were aligned automatically.',
+  rAdd: n => `${n} new added`, rUpd: n => `, ${n} updated`, rSkip: n => `, ${n} skipped (already existed)`,
+  eLib: 'The Excel module is not loaded. Check that exceljs.min.js is next to index.html.', eXlsx: 'Choose an .xlsx file (save an .xls or .csv as .xlsx in Excel first).',
+  eHead: 'Column A must have the header "Company". Use the template as a starting point.', eRows: r => `No data rows found below the headers (from row ${r}).`,
+  eImp: 'Import failed: ', eExp: 'Download failed: ', eNoData: 'There is no data to download yet. The empty template is under Settings.', eStore: 'Saving in the browser failed; download the Excel so nothing is lost.',
+  okTpl: 'Template downloaded', okXls: 'Excel downloaded',
+  xlSheet: 'Personnel', xlAlerts: 'Alerts', xlTitle: 'NORTHGUARD INSPECTION – Certificate register', xlATitle: 'NORTHGUARD INSPECTION – Certificate & training alerts',
+  xlSub: (d, w, s) => `Project Termisol · reference date ${d} · red = expired · orange = expires within ${w} days · yellow = within ${s} days`,
+  xlCols: ['Status', 'Company', 'Name', 'Family name', 'Certificate / training', 'Expiry date', 'Term'], xlNone: 'No alerts.', xlPage: 'Page &P of &N',
+  xlFile: d => `Northguard_certificate_register_Termisol_${d}.xlsx`, xlTplFile: 'Northguard_certificate_template.xlsx',
+  foot: 'Data stays in this browser; nothing is sent to GitHub or a server. Download the Excel regularly as a backup.', changed: 'Last changed: ', other: 'NL', otherTitle: 'Naar Nederlands'
+ }
+};
+let T = TXT.nl;
+const cMain = c => c[state.lang], cHint = c => c.h ? HINTS[state.lang][c.h] : '';
+const cLabel = c => cMain(c) + (c.h ? ' – ' + cHint(c) : '');
+const gName = g => GROUP_NAMES[state.lang][g];
 
 /* ---------- Opslag (alleen in deze browser) ---------- */
 const KEY = 'termisol-dashboard-v1';
-const state = { rows: [], demo: false, updated: null,
+const state = { schema: 2, lang: 'nl', rows: [], demo: false, updated: null,
   settings: { warn: 30, soon: 90, watch: Object.fromEntries(COLS.filter(c => c.t === 'exp').map(c => [c.k, true])) } };
 let mem = null;
+// Versie 1 had 40 kolommen (zonder Kewazo ladderlift): alles vanaf de oude kolom Z schuift één kolom op
+function shiftKeys(o) { const n = {}; for (const k in o) { const i = COLS.findIndex(c => c.k === k); n[i >= KEWAZO ? letter(i + 1) : k] = o[k]; } return n; }
 function load() {
   let raw = mem;
   try { raw = localStorage.getItem(KEY) || raw; } catch (e) {}
   if (!raw) return;
-  try { const s = JSON.parse(raw); Object.assign(state, s); state.settings = Object.assign({ warn: 30, soon: 90, watch: {} }, s.settings); } catch (e) {}
+  try {
+    const s = JSON.parse(raw);
+    if (!s.schema) {
+      (s.rows || []).forEach(r => r.v = shiftKeys(r.v));
+      if (s.settings && s.settings.watch) { s.settings.watch = shiftKeys(s.settings.watch); s.settings.watch[letter(KEWAZO)] = true; }
+      s.schema = 2;
+    }
+    Object.assign(state, s); state.settings = Object.assign({ warn: 30, soon: 90, watch: {} }, s.settings);
+    if (!TXT[state.lang]) state.lang = 'nl';
+  } catch (e) {}
 }
-function save() {
-  state.updated = new Date().toISOString();
+function save(touch = true) {
+  if (touch) state.updated = new Date().toISOString();
   mem = JSON.stringify(state);
-  try { localStorage.setItem(KEY, mem); } catch (e) { toast('Opslaan in de browser lukt niet; download het Excel om niets kwijt te raken.', true); }
+  try { localStorage.setItem(KEY, mem); } catch (e) { toast(T.eStore, true); }
 }
 const ui = { q: '', company: '', status: '', sort: 'urgent' };
 
@@ -264,7 +360,7 @@ function parseText(s) {
 function fromSerial(n) { const d = new Date(Math.round((n - 25569) * 864e5)); return iso(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()); }
 
 /* ---------- Status ---------- */
-const ST = { exp: 'Verlopen', warn: 'Verloopt snel', soon: 'Binnenkort', ok: 'Geldig', none: 'Geen datum' };
+const STK = ['exp', 'warn', 'soon', 'ok', 'none'];
 const RANK = { exp: 0, warn: 1, soon: 2, ok: 3, none: 4 };
 const watched = k => !!state.settings.watch[k];
 function status(k, v) {
@@ -285,8 +381,7 @@ function allItems() {
   }
   return out.sort((a, b) => a.days - b.days);
 }
-const fullName = r => [r.v.C, r.v.D].filter(Boolean).join(' ') || '(naam onbekend)';
-const daysTxt = d => d < 0 ? `${-d} ${-d === 1 ? 'dag' : 'dagen'} verlopen` : d === 0 ? 'verloopt vandaag' : `nog ${d} ${d === 1 ? 'dag' : 'dagen'}`;
+const fullName = r => [r.v.C, r.v.D].filter(Boolean).join(' ') || T.unknown;
 
 /* ---------- Dubbele medewerkers herkennen ---------- */
 const norm = s => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -312,10 +407,11 @@ function toast(msg, err) {
 }
 let seq = 0;
 const newId = () => 'r' + Date.now().toString(36) + (seq++).toString(36);
-const foot = () => `<footer>Northguard Inspection B.V. · Gegevens blijven in deze browser staan; er wordt niets naar GitHub of een server verstuurd. Download regelmatig het Excel als back-up.${state.updated ? ' Laatst gewijzigd: ' + new Date(state.updated).toLocaleString('nl-NL') + '.' : ''}</footer>`;
+const foot = () => `<footer>Northguard Inspection B.V. · ${T.foot}${state.updated ? ' ' + T.changed + new Date(state.updated).toLocaleString(state.lang === 'nl' ? 'nl-NL' : 'en-GB') + '.' : ''}</footer>`;
 const head = (eyebrow, title, sub, right = '') => `<div class="ph"><div class="t"><div class="eyebrow">${eyebrow}</div><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>${right}</div>`;
+const pageBtns = () => `<button class="btn" data-act="upload">${T.upload}</button><button class="btn" data-act="download">${T.download}</button><a class="btn primary" href="#/nieuw">+ ${T.newEmp}</a>`;
 
-/* ---------- Navigatie ---------- */
+/* ---------- Navigatie en taal ---------- */
 let view = 'dashboard', viewId = null;
 function route() {
   const p = location.hash.replace(/^#\/?/, '').split('/');
@@ -326,53 +422,61 @@ function route() {
 }
 const go = h => { if (location.hash === h) route(); else location.hash = h; };
 function render() {
-  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === (view === 'medewerker' ? 'medewerkers' : view)));
+  T = TXT[state.lang]; document.documentElement.lang = state.lang; document.body.dataset.drop = T.drop;
+  const cur = view === 'medewerker' ? 'medewerkers' : view, on = v => cur === v ? ' class="on" aria-current="page"' : '';
+  $('#nav').innerHTML = `<a href="#/"${on('dashboard')}>${T.dashboard}</a>
+    <a href="#/medewerkers"${on('medewerkers')}>${T.employees}${state.rows.length ? ` <span class="badge">${state.rows.length}</span>` : ''}</a>
+    <a href="#/nieuw"${on('nieuw')}>${T.newEmp}</a>
+    <button type="button" class="nl" id="bSettings">${T.settings}</button>
+    <button type="button" class="lang" id="bLang" title="${T.otherTitle}" aria-label="${T.otherTitle}">${T.other}</button>`;
   const exp = allItems().filter(x => x.s === 'exp').length;
-  document.title = (exp ? `(${exp}) ` : '') + 'Northguard Inspection – Certificatenregister';
+  document.title = (exp ? `(${exp}) ` : '') + 'Northguard Inspection – ' + T.title;
   ({ dashboard: renderDashboard, medewerkers: renderList, nieuw: renderForm, medewerker: renderForm })[view]();
 }
+$('#nav').addEventListener('click', e => {
+  if (e.target.id === 'bSettings') openSettings();
+  else if (e.target.id === 'bLang') { state.lang = state.lang === 'nl' ? 'en' : 'nl'; save(false); render(); }
+});
 
 /* ---------- Dashboard ---------- */
 function emptyCard() {
-  return `<div class="card empty"><h2>Nog geen medewerkers</h2>
-    <p>Voeg zelf een medewerker toe, of upload het ingevulde Excel-bestand (zelfde indeling als het sjabloon). Slepen naar dit venster werkt ook.</p>
-    <div class="row"><a class="btn primary" href="#/nieuw">+ Nieuwe medewerker</a><button class="btn" data-act="upload">Excel uploaden</button><button class="btn" data-act="template">Leeg sjabloon downloaden</button><button class="btn" data-act="demo">Voorbeeld bekijken</button></div></div>`;
+  return `<div class="card empty"><h2>${T.emptyT}</h2><p>${T.emptyP}</p>
+    <div class="row"><a class="btn primary" href="#/nieuw">+ ${T.newEmp}</a><button class="btn" data-act="upload">${T.upload}</button><button class="btn" data-act="template">${T.template}</button><button class="btn" data-act="demo">${T.demo}</button></div></div>`;
 }
 function renderDashboard() {
-  const app = $('#app');
-  let h = head('Certificatenregister', 'Dashboard', `Peildatum ${fmt(todayIso())} · project Termisol`, `<a class="btn primary" href="#/nieuw">+ Nieuwe medewerker</a>`);
+  const app = $('#app'), S = state.settings;
+  let h = head(T.title, T.dashboard, T.ref(fmt(todayIso())), pageBtns());
   if (!state.rows.length) { app.innerHTML = h + emptyCard() + foot(); return; }
   const items = allItems();
   const cnt = { exp: 0, warn: 0, soon: 0, ok: 0 }, ppl = { exp: new Set(), warn: new Set(), soon: new Set(), ok: new Set() };
   items.forEach(x => { cnt[x.s]++; ppl[x.s].add(x.r.id); });
-  if (state.demo) h += `<div class="banner demo">Dit zijn fictieve voorbeeldgegevens.<button class="btn small" data-act="clear">Voorbeeld verwijderen</button></div>`;
-  if (cnt.exp) h += `<div class="banner exp" role="alert">${cnt.exp} ${cnt.exp === 1 ? 'certificaat is' : 'certificaten zijn'} verlopen bij ${ppl.exp.size} ${ppl.exp.size === 1 ? 'medewerker' : 'medewerkers'}${cnt.warn ? ` · ${cnt.warn} verlopen binnen ${state.settings.warn} dagen` : ''}</div>`;
-  else if (cnt.warn) h += `<div class="banner warn" role="alert">${cnt.warn} ${cnt.warn === 1 ? 'certificaat verloopt' : 'certificaten verlopen'} binnen ${state.settings.warn} dagen</div>`;
-  else h += `<div class="banner ok">Geen verlopen certificaten</div>`;
+  if (state.demo) h += `<div class="banner demo">${T.demoB}<button class="btn small" data-act="clear">${T.demoX}</button></div>`;
+  if (cnt.exp) h += `<div class="banner exp" role="alert">${T.bExp(cnt.exp, ppl.exp.size, cnt.warn, S.warn)}</div>`;
+  else if (cnt.warn) h += `<div class="banner warn" role="alert">${T.bWarn(cnt.warn, S.warn)}</div>`;
+  else h += `<div class="banner ok">${T.bOk}</div>`;
 
-  const p = n => `${n} ${n === 1 ? 'medewerker' : 'medewerkers'}`;
   const kpi = (cls, n, l, s, f) => `<button class="kpi ${cls}" data-filter="${f}"><div class="l">${l}</div><div class="n">${n}</div><div class="s">${s}</div></button>`;
   const comps = {};
-  state.rows.forEach(r => { const k = r.v.A || '(geen bedrijf)'; (comps[k] = comps[k] || { n: 0, exp: 0, warn: 0 }).n++; });
-  items.forEach(x => { const c = comps[x.r.v.A || '(geen bedrijf)']; if (x.s === 'exp') c.exp++; else if (x.s === 'warn') c.warn++; });
+  state.rows.forEach(r => { const k = r.v.A || T.noComp; (comps[k] = comps[k] || { n: 0, exp: 0, warn: 0 }).n++; });
+  items.forEach(x => { const c = comps[x.r.v.A || T.noComp]; if (x.s === 'exp') c.exp++; else if (x.s === 'warn') c.warn++; });
   h += `<div class="kpis">
-    ${kpi('', state.rows.length, 'Medewerkers', `${Object.keys(comps).length} ${Object.keys(comps).length === 1 ? 'bedrijf' : 'bedrijven'}`, '')}
-    ${kpi('exp', cnt.exp, 'Verlopen', p(ppl.exp.size), 'exp')}
-    ${kpi('warn', cnt.warn, `Binnen ${state.settings.warn} dagen`, p(ppl.warn.size), 'warn')}
-    ${kpi('soon', cnt.soon, `Binnen ${state.settings.soon} dagen`, p(ppl.soon.size), 'soon')}
-    ${kpi('ok', cnt.ok, 'Geldig', 'bewaakte datums', 'ok')}</div>`;
+    ${kpi('', state.rows.length, T.employees, T.comp(Object.keys(comps).length), '')}
+    ${kpi('exp', cnt.exp, T.st.exp, T.emp(ppl.exp.size), 'exp')}
+    ${kpi('warn', cnt.warn, T.within(S.warn), T.emp(ppl.warn.size), 'warn')}
+    ${kpi('soon', cnt.soon, T.within(S.soon), T.emp(ppl.soon.size), 'soon')}
+    ${kpi('ok', cnt.ok, T.st.ok, T.watched, 'ok')}</div>`;
 
   const attn = items.filter(x => x.s !== 'ok');
-  h += `<div class="cols"><section class="card"><h2>Meldingen <span class="count">${attn.length}</span></h2><div class="alerts">`;
-  h += attn.length ? attn.map(x => `<button class="alert" data-id="${x.r.id}"><span><span class="pill ${x.s}">${ST[x.s]}</span></span>
-      <span class="who"><b>${esc(fullName(x.r))}</b><small>${esc(x.r.v.A)}</small></span><span>${esc(x.c.l)}</span>
-      <span class="dt">${fmt(x.date)}</span><span class="days">${daysTxt(x.days)}</span></button>`).join('')
-    : `<div style="padding:18px 16px;color:var(--muted)">Niets dat binnen ${state.settings.soon} dagen verloopt.</div>`;
+  h += `<div class="cols"><section class="card"><h2>${T.alerts} <span class="count">${attn.length}</span></h2><div class="alerts">`;
+  h += attn.length ? attn.map(x => `<button class="alert" data-id="${x.r.id}"><span><span class="pill ${x.s}">${T.st[x.s]}</span></span>
+      <span class="who"><b>${esc(fullName(x.r))}</b><small>${esc(x.r.v.A)}</small></span><span>${esc(cLabel(x.c))}</span>
+      <span class="dt">${fmt(x.date)}</span><span class="days">${T.days(x.days)}</span></button>`).join('')
+    : `<div style="padding:16px 0;color:var(--muted)">${T.nothingSoon(S.soon)}</div>`;
   h += `</div></section><div style="display:grid;gap:16px">
-    <section class="card"><h2>Per bedrijf</h2><table class="mini"><thead><tr><th>Bedrijf</th><th>Mdw.</th><th>Verlopen</th><th>≤ ${state.settings.warn} d</th></tr></thead><tbody>` +
+    <section class="card"><h2>${T.perComp}</h2><table class="mini"><thead><tr><th>${T.thComp}</th><th>${T.thEmp}</th><th>${T.st.exp}</th><th>${T.leShort(S.warn)}</th></tr></thead><tbody>` +
     Object.keys(comps).sort().map(k => `<tr><td>${esc(k)}</td><td>${comps[k].n}</td><td class="${comps[k].exp ? 'x' : ''}">${comps[k].exp}</td><td class="${comps[k].warn ? 'w' : ''}">${comps[k].warn}</td></tr>`).join('') +
     `</tbody></table></section>
-    <section class="card"><h2>Snel naar</h2><div class="quick"><a class="btn primary" href="#/nieuw">+ Nieuwe medewerker</a><a class="btn" href="#/medewerkers">Alle medewerkers</a><button class="btn" data-act="upload">Excel uploaden</button><button class="btn" data-act="download">Excel downloaden</button></div></section>
+    <section class="card"><h2>${T.quick}</h2><div class="quick"><a class="btn primary" href="#/nieuw">+ ${T.newEmp}</a><a class="btn" href="#/medewerkers">${T.allEmp}</a></div></section>
   </div></div>` + foot();
   app.innerHTML = h;
 }
@@ -380,16 +484,16 @@ function renderDashboard() {
 /* ---------- Medewerkerslijst ---------- */
 const TCOLS = COLS.filter(c => c.k !== 'C' && c.k !== 'D');
 function renderList() {
-  let h = head('Certificatenregister', 'Medewerkers', `${state.rows.length} ${state.rows.length === 1 ? 'medewerker' : 'medewerkers'} · klik op een rij om te bewerken`, `<a class="btn primary" href="#/nieuw">+ Nieuwe medewerker</a>`);
+  let h = head(T.title, T.employees, T.listSub(state.rows.length), pageBtns());
   if (!state.rows.length) { $('#app').innerHTML = h + emptyCard() + foot(); return; }
-  const companies = [...new Set(state.rows.map(r => r.v.A).filter(Boolean))].sort();
-  h += `<section class="card"><div class="toolbar">
-    <input type="search" id="q" placeholder="Zoek op naam, bedrijf, functie of ID…" value="${esc(ui.q)}" aria-label="Zoeken">
-    <select id="fc" aria-label="Bedrijf"><option value="">Alle bedrijven</option>${companies.map(c => `<option${c === ui.company ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
-    <select id="fs" aria-label="Status"><option value="">Alle statussen</option>${Object.keys(ST).map(k => `<option value="${k}"${k === ui.status ? ' selected' : ''}>${ST[k]}</option>`).join('')}</select>
-    <select id="so" aria-label="Sorteren"><option value="urgent">Sorteer: urgentie</option><option value="name"${ui.sort === 'name' ? ' selected' : ''}>Sorteer: naam</option><option value="company"${ui.sort === 'company' ? ' selected' : ''}>Sorteer: bedrijf</option></select></div>
+  const companies = [...new Set(state.rows.map(r => r.v.A).filter(Boolean))].sort(), S = state.settings;
+  h += `<section class="card wide"><div class="toolbar">
+    <input type="search" id="q" placeholder="${T.search}" value="${esc(ui.q)}" aria-label="${T.search}">
+    <select id="fc" aria-label="${T.thComp}"><option value="">${T.allComp}</option>${companies.map(c => `<option${c === ui.company ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
+    <select id="fs" aria-label="Status"><option value="">${T.allSt}</option>${STK.map(k => `<option value="${k}"${k === ui.status ? ' selected' : ''}>${T.st[k]}</option>`).join('')}</select>
+    <select id="so" aria-label="Sort"><option value="urgent">${T.sUrg}</option><option value="name"${ui.sort === 'name' ? ' selected' : ''}>${T.sName}</option><option value="company"${ui.sort === 'company' ? ' selected' : ''}>${T.sComp}</option></select></div>
     <div class="tablewrap" id="tw"></div>
-    <div class="legend"><span class="pill exp">Verlopen</span><span class="pill warn">≤ ${state.settings.warn} dagen</span><span class="pill soon">≤ ${state.settings.soon} dagen</span><span class="pill ok">Geldig</span></div>
+    <div class="legend"><span class="pill exp">${T.st.exp}</span><span class="pill warn">${T.le(S.warn)}</span><span class="pill soon">${T.le(S.soon)}</span><span class="pill ok">${T.st.ok}</span></div>
   </section>` + foot();
   $('#app').innerHTML = h;
   renderTable();
@@ -406,12 +510,12 @@ function renderTable() {
     ui.sort === 'company' ? (a, b) => String(a.r.v.A || '').localeCompare(String(b.r.v.A || '')) || nm(a).localeCompare(nm(b)) :
     (a, b) => RANK[a.s] - RANK[b.s] || firstDue(a) - firstDue(b) || nm(a).localeCompare(nm(b)));
   const groups = []; TCOLS.forEach(c => { const g = groups[groups.length - 1]; g && g.g === c.g ? g.n++ : groups.push({ g: c.g, n: 1 }); });
-  let h = `<table class="big"><thead><tr class="g"><th class="stick">Medewerker</th>${groups.map(g => `<th colspan="${g.n}">${esc(g.g)}</th>`).join('')}</tr>
-    <tr class="c"><th class="stick">${rows.length} van ${state.rows.length}</th>${TCOLS.map(c => `<th>${esc(c.l)}</th>`).join('')}</tr></thead><tbody>`;
-  h += rows.map(({ r, s }) => `<tr data-id="${r.id}" tabindex="0"><td class="stick"><span class="pill ${s}">${ST[s]}</span><b>${esc(fullName(r))}</b><small>${esc(r.v.A || '')}</small></td>` +
+  let h = `<table class="big"><thead><tr class="g"><th class="stick">${T.thEmployee}</th>${groups.map(g => `<th colspan="${g.n}">${esc(gName(g.g))}</th>`).join('')}</tr>
+    <tr class="c"><th class="stick">${T.xOfY(rows.length, state.rows.length)}</th>${TCOLS.map(c => `<th>${esc(cLabel(c))}</th>`).join('')}</tr></thead><tbody>`;
+  h += rows.map(({ r, s }) => `<tr data-id="${r.id}" tabindex="0"><td class="stick"><span class="pill ${s}">${T.st[s]}</span><b>${esc(fullName(r))}</b><small>${esc(r.v.A || '')}</small></td>` +
     TCOLS.map(c => { const v = r.v[c.k], st = status(c.k, v);
-      return st ? `<td><span class="d ${st}" title="${daysTxt(daysLeft(v))}">${fmt(v)}</span></td>` : `<td${isDate(v) ? ' class="dt"' : ''}>${esc(fmt(v))}</td>`; }).join('') + '</tr>').join('');
-  if (!rows.length) h += `<tr><td class="stick" style="color:var(--muted)">Geen resultaten</td><td colspan="${TCOLS.length}"></td></tr>`;
+      return st ? `<td><span class="d ${st}" title="${T.days(daysLeft(v))}">${fmt(v)}</span></td>` : `<td${isDate(v) ? ' class="dt"' : ''}>${esc(fmt(v))}</td>`; }).join('') + '</tr>').join('');
+  if (!rows.length) h += `<tr><td class="stick" style="color:var(--muted)">${T.noRes}</td><td colspan="${TCOLS.length}"></td></tr>`;
   $('#tw').innerHTML = h + '</tbody></table>';
 }
 
@@ -420,21 +524,21 @@ function renderForm() {
   const r = viewId ? state.rows.find(x => x.id === viewId) : { v: {} };
   const list = k => [...new Set(state.rows.map(x => x.v[k]).filter(Boolean))].sort().map(v => `<option value="${esc(v)}">`).join('');
   const st = viewId ? rowStatus(r) : null;
-  let h = head(viewId ? 'Medewerker bewerken' : 'Certificatenregister', viewId ? esc(fullName(r)) : 'Nieuwe medewerker',
-    viewId ? `${esc(r.v.A || '')} <span class="pill ${st}">${ST[st]}</span>` : 'Vul de gegevens in. Alleen de naam is verplicht; de rest kan later worden aangevuld.',
-    `<a class="btn" href="#/medewerkers">← Terug naar overzicht</a>`);
+  let h = head(viewId ? T.editEyebrow : T.title, viewId ? esc(fullName(r)) : T.newEmp, viewId ? esc(r.v.A || '') : T.newSub,
+    `<span class="chip ${st && st !== 'none' ? st : ''}">${viewId ? T.st[st] : T.chipNew}</span><a class="btn" href="#/medewerkers">${T.back}</a>`);
   h += `<form class="form" id="fEmp" novalidate autocomplete="off"><datalist id="dlA">${list('A')}</datalist><datalist id="dlE">${list('E')}</datalist>` +
-    GROUPS.map((g, n) => `<section class="card"><h2><span class="num">${n + 1}</span>${esc(g)}</h2><div class="fields">` + COLS.filter(c => c.g === g).map(c => {
+    GROUP_NAMES.nl.map((_, g) => `<section class="panel"><h2>${esc(gName(g))}</h2><div class="fields">` + COLS.filter(c => c.g === g).map(c => {
       const v = r.v[c.k] || '', dateInput = c.t === 'exp' || c.t === 'date';
       const useDate = dateInput && (v === '' || isDate(v));
       const extra = c.k === 'A' ? ' list="dlA"' : c.k === 'E' ? ' list="dlE"' : '';
-      return `<label><span>${esc(c.l)}${c.k === 'C' || c.k === 'D' ? ' <span class="req">*</span>' : ''}</span><input name="${c.k}" class="${status(c.k, v) || ''}"${extra} ${useDate ? 'type="date"' : `type="text"${c.t !== 'text' ? ' placeholder="tekst of dd-mm-jjjj"' : ''}`} value="${esc(useDate ? v : fmt(v))}"></label>`;
+      return `<label${FULL[c.k] ? ' class="full"' : ''}><span>${esc(cMain(c))}${c.k === 'C' || c.k === 'D' ? ' <span class="req">*</span>' : ''}${c.h ? ` <i>${esc(cHint(c))}</i>` : ''}</span>` +
+        `<input name="${c.k}" class="${status(c.k, v) || ''}"${extra} ${useDate ? 'type="date"' : `type="text"${c.t !== 'text' ? ` placeholder="${T.textOrDate}"` : ''}`} value="${esc(useDate ? v : fmt(v))}"></label>`;
     }).join('') + '</div></section>').join('') +
-    `<div class="savebar"><div><span class="hint"><span class="req" style="color:var(--exp)">*</span> Voor- of achternaam is verplicht</span>
-      ${viewId ? '<button type="button" class="btn danger" data-act="delete">Verwijderen</button>' : ''}
-      <a class="btn" href="#/medewerkers">Annuleren</a>
-      ${viewId ? '' : '<button type="submit" class="btn" value="again">Opslaan en volgende invoeren</button>'}
-      <button type="submit" class="btn primary" value="save">Opslaan</button></div></div></form>`;
+    `<div class="savebar"><div><span class="hint"><span style="color:var(--exp)">*</span> ${T.reqHint}</span>
+      ${viewId ? `<button type="button" class="btn danger" data-act="delete">${T.del}</button>` : ''}
+      <a class="btn" href="#/medewerkers">${T.cancel}</a>
+      ${viewId ? '' : `<button type="submit" class="btn" value="again">${T.saveNext}</button>`}
+      <button type="submit" class="btn primary" value="save">${T.save}</button></div></div></form>`;
   $('#app').innerHTML = h;
   if (!viewId) $('#fEmp').elements.A.focus();
 }
@@ -442,33 +546,31 @@ function submitForm(e) {
   e.preventDefault();
   const f = e.target, v = {};
   for (const c of COLS) { const raw = f.elements[c.k].value.trim(); if (raw) v[c.k] = c.t === 'text' ? raw : parseText(raw); }
-  if (!v.C && !v.D) { f.elements.C.classList.add('bad'); f.elements.D.classList.add('bad'); f.elements.C.focus(); return toast('Vul een voor- of achternaam in.', true); }
+  if (!v.C && !v.D) { f.elements.C.classList.add('bad'); f.elements.D.classList.add('bad'); f.elements.C.focus(); return toast(T.nameReq, true); }
   const dup = findDup(v, state.rows, viewId);
-  if (dup && !confirm(`${fullName(dup)}${dup.v.A ? ' (' + dup.v.A + ')' : ''} staat al in het register met dezelfde naam of hetzelfde ID-nummer.\n\nToch als aparte medewerker opslaan?`)) return;
+  if (dup && !confirm(T.dupQ(fullName(dup) + (dup.v.A ? ' (' + dup.v.A + ')' : '')))) return;
   if (viewId) state.rows.find(x => x.id === viewId).v = v; else state.rows.push({ id: newId(), v });
   if (state.demo && !viewId) state.demo = false;
-  save(); toast(`${[v.C, v.D].filter(Boolean).join(' ')} opgeslagen`);
-  if (e.submitter && e.submitter.value === 'again') { go('#/nieuw'); } else go('#/medewerkers');
+  save(); toast(T.saved([v.C, v.D].filter(Boolean).join(' ')));
+  go(e.submitter && e.submitter.value === 'again' ? '#/nieuw' : '#/medewerkers');
 }
 function deleteCurrent() {
   const r = state.rows.find(x => x.id === viewId);
-  if (r && confirm(`${fullName(r)} verwijderen uit het register? Dit kan niet ongedaan worden gemaakt.`)) {
-    state.rows = state.rows.filter(x => x.id !== viewId); save(); toast('Verwijderd'); go('#/medewerkers');
-  }
+  if (r && confirm(T.delQ(fullName(r)))) { state.rows = state.rows.filter(x => x.id !== viewId); save(); toast(T.deleted); go('#/medewerkers'); }
 }
 
 /* ---------- Instellingen ---------- */
 function openSettings() {
   const s = state.settings;
-  $('#fSet').innerHTML = `<header><h3>Instellingen</h3></header><div class="body">
-    <fieldset><legend>Waarschuwingstermijnen</legend><div class="fields">
-      <label>Oranje: verloopt binnen (dagen)<input type="number" name="warn" min="1" max="365" value="${s.warn}" required></label>
-      <label>Geel: verloopt binnen (dagen)<input type="number" name="soon" min="1" max="730" value="${s.soon}" required></label></div></fieldset>
-    <fieldset><legend>Kolommen waarvan de datum als vervaldatum wordt bewaakt</legend><div class="checks">` +
-    COLS.filter(c => c.t === 'exp' || c.t === 'any').map(c => `<label><input type="checkbox" name="w_${c.k}"${s.watch[c.k] ? ' checked' : ''}> ${esc(c.l)}</label>`).join('') +
+  $('#fSet').innerHTML = `<header><h3>${T.settings}</h3></header><div class="body">
+    <fieldset><legend>${T.setTerms}</legend><div class="fields">
+      <label>${T.setOr}<input type="number" name="warn" min="1" max="365" value="${s.warn}" required></label>
+      <label>${T.setYe}<input type="number" name="soon" min="1" max="730" value="${s.soon}" required></label></div></fieldset>
+    <fieldset><legend>${T.setWatch}</legend><div class="checks">` +
+    COLS.filter(c => c.t === 'exp' || c.t === 'any').map(c => `<label><input type="checkbox" name="w_${c.k}"${s.watch[c.k] ? ' checked' : ''}> ${esc(cLabel(c))}</label>`).join('') +
     `</div></fieldset>
-    <fieldset><legend>Gegevens</legend><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" value="template">Leeg Excel-sjabloon downloaden</button><button class="btn danger" value="clear">Alle gegevens uit deze browser wissen</button></div></fieldset>
-    </div><div class="foot"><button class="btn" value="cancel" formnovalidate>Annuleren</button><button class="btn primary" value="save">Opslaan</button></div>`;
+    <fieldset><legend>${T.setData}</legend><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" value="template">${T.template}</button><button class="btn danger" value="clear">${T.setClear}</button></div></fieldset>
+    </div><div class="foot"><button class="btn" value="cancel" formnovalidate>${T.cancel}</button><button class="btn primary" value="save">${T.save}</button></div>`;
   $('#dlgSet').showModal();
 }
 $('#dlgSet').addEventListener('close', e => {
@@ -477,18 +579,16 @@ $('#dlgSet').addEventListener('close', e => {
     const w = Math.max(1, +f.warn.value || 30), so = Math.max(w + 1, +f.soon.value || 90);
     state.settings.warn = w; state.settings.soon = so; state.settings.watch = {};
     COLS.forEach(c => { if (f['w_' + c.k] && f['w_' + c.k].checked) state.settings.watch[c.k] = true; });
-    save(); render(); toast('Instellingen opgeslagen');
+    save(false); render(); toast(T.setSaved);
   } else if (act === 'clear') clearAll();
   else if (act === 'template') exportXlsx(true);
 });
 function clearAll() {
-  if (!state.rows.length || state.demo || confirm('Alle medewerkers uit deze browser wissen? Dit kan niet ongedaan worden gemaakt. Download eerst het Excel als je een kopie wilt bewaren.')) {
-    state.rows = []; state.demo = false; save(); go('#/');
-  }
+  if (!state.rows.length || state.demo || confirm(T.clearQ)) { state.rows = []; state.demo = false; save(); go('#/'); }
 }
 
 /* ---------- Excel import ---------- */
-function needLib() { if (window.ExcelJS) return true; toast('De Excel-module is niet geladen. Controleer of exceljs.min.js naast index.html staat.', true); return false; }
+function needLib() { if (window.ExcelJS) return true; toast(T.eLib, true); return false; }
 function cellVal(cell, col) {
   let v = cell.value;
   if (v && typeof v === 'object' && !(v instanceof Date)) {
@@ -504,24 +604,29 @@ function cellVal(cell, col) {
   if (typeof v === 'boolean') return v ? 'Ja' : 'Nee';
   return col.t === 'text' ? String(v).trim() : parseText(v);
 }
+const SUBHEAD = ['planned', 'done', 'valid up'];
 let pending = null;
 async function importFile(file) {
   if (!file || !needLib()) return;
-  if (!/\.xlsx$/i.test(file.name)) return toast('Kies een .xlsx-bestand (sla een .xls of .csv eerst in Excel op als .xlsx).', true);
+  if (!/\.xlsx$/i.test(file.name)) return toast(T.eXlsx, true);
   try {
     const wb = new ExcelJS.Workbook();
     await wb.xlsx.load(await file.arrayBuffer());
-    const first = c => String(cellVal(c, COL.A)).trim().toLowerCase();
+    const txt = c => String(cellVal(c, COL.A)).trim().toLowerCase();
     let ws = null, hr = 0;
-    for (const s of wb.worksheets) { for (let r = 1; r <= 15 && !hr; r++) if (first(s.getCell(r, 1)) === 'company') { ws = s; hr = r; } if (hr) break; }
-    if (!ws) throw new Error('Kolom A moet de kop "Company" hebben. Gebruik het sjabloon als uitgangspunt.');
+    for (const s of wb.worksheets) { for (let r = 1; r <= 20 && !hr; r++) if (txt(s.getCell(r, 1)) === 'company') { ws = s; hr = r; } if (hr) break; }
+    if (!ws) throw new Error(T.eHead);
+    // Oude indeling (zonder Kewazo ladderlift in kolom Z)? Dan staan de kolommen daarna één plaats eerder.
+    const oldLayout = !/kewazo/.test(txt(ws.getCell(hr, KEWAZO + 1)));
+    const src = c => !oldLayout ? c.i + 1 : c.i < KEWAZO ? c.i + 1 : c.i === KEWAZO ? 0 : c.i;
+    const read = r => { const row = ws.getRow(r), v = {}; COLS.forEach(c => { const n = src(c); if (!n) return; const x = cellVal(row.getCell(n), c); if (x !== '') v[c.k] = x; }); return v; };
+    // De kop is drie rijen; de oude indeling had daaronder nog een rij "planned / done / valid up"
+    let start = hr + 3;
+    const sub = read(start), subVals = Object.values(sub);
+    if (subVals.length && !sub.A && !sub.C && !sub.D && subVals.every(x => SUBHEAD.includes(String(x).toLowerCase()))) start++;
     const rows = [];
-    for (let r = hr + HEADER_ROWS; r <= ws.rowCount; r++) {
-      const row = ws.getRow(r), v = {};
-      COLS.forEach(c => { const x = cellVal(row.getCell(c.i + 1), c); if (x !== '') v[c.k] = x; });
-      if (Object.keys(v).length) rows.push({ id: newId(), v });
-    }
-    if (!rows.length) throw new Error(`Geen gegevensrijen gevonden onder de koppen (vanaf rij ${hr + HEADER_ROWS}).`);
+    for (let r = start; r <= ws.rowCount; r++) { const v = read(r); if (Object.keys(v).length) rows.push({ id: newId(), v }); }
+    if (!rows.length) throw new Error(T.eRows(start));
     // Splitsen in nieuw / bestaat al / dubbel binnen het bestand
     const base = state.demo ? [] : state.rows, fresh = [], existing = [], inFile = [];
     for (const r of rows) {
@@ -531,12 +636,14 @@ async function importFile(file) {
     if (!base.length) return applyImport({ fresh, existing, inFile, replaceDemo: true }, false);
     pending = { fresh, existing, inFile };
     const skipped = existing.map(x => x.r).concat(inFile);
-    $('#impBody').innerHTML = `<p style="margin:12px 0 0">Bestand: <b>${esc(file.name)}</b></p>
-      <div class="sum"><div><b>${rows.length}</b>rijen in het bestand</div><div class="new"><b>${fresh.length}</b>nieuwe medewerkers</div><div class="dup"><b>${skipped.length}</b>staan er al in</div></div>
-      ${skipped.length ? `<p style="margin:0">Deze worden <b>niet</b> overgenomen, omdat de naam of het ID-nummer al voorkomt:</p><ul class="duplist">${skipped.slice(0, 60).map(r => `<li>${esc(fullName(r))}${r.v.A ? ' – ' + esc(r.v.A) : ''}</li>`).join('')}${skipped.length > 60 ? `<li>… en ${skipped.length - 60} meer</li>` : ''}</ul>` : ''}
-      ${existing.length ? `<label class="chk"><input type="checkbox" id="impUpd"> Bestaande medewerkers wél bijwerken met de ingevulde cellen uit dit Excel</label>` : ''}`;
+    $('#fImp').innerHTML = `<header><h3>${T.impT}</h3></header><div class="body"><p style="margin:12px 0 0">${T.impFile}: <b>${esc(file.name)}</b></p>
+      <div class="sum"><div><b>${rows.length}</b>${T.impRows}</div><div class="new"><b>${fresh.length}</b>${T.impNew}</div><div class="dup"><b>${skipped.length}</b>${T.impDup}</div></div>
+      ${oldLayout ? `<p style="color:var(--muted);margin:0 0 10px">${T.impOld}</p>` : ''}
+      ${skipped.length ? `<p style="margin:0">${T.impSkip}</p><ul class="duplist">${skipped.slice(0, 60).map(r => `<li>${esc(fullName(r))}${r.v.A ? ' – ' + esc(r.v.A) : ''}</li>`).join('')}${skipped.length > 60 ? `<li>${T.more(skipped.length - 60)}</li>` : ''}</ul>` : ''}
+      ${existing.length ? `<label class="chk"><input type="checkbox" id="impUpd"> ${T.impUpd}</label>` : ''}</div>
+      <div class="foot"><button class="btn" value="cancel">${T.cancel}</button><button class="btn primary" value="go">${T.impGo}</button></div>`;
     $('#dlgImp').showModal();
-  } catch (e) { console.error(e); toast('Importeren mislukt: ' + (e.message || e), true); }
+  } catch (e) { console.error(e); toast(T.eImp + (e.message || e), true); }
 }
 $('#dlgImp').addEventListener('close', e => {
   if (pending && e.target.returnValue === 'go') applyImport(pending, !!($('#impUpd') && $('#impUpd').checked));
@@ -548,11 +655,11 @@ function applyImport(p, update) {
   if (update) p.existing.forEach(x => Object.assign(x.hit.v, x.r.v));
   const skip = (update ? 0 : p.existing.length) + p.inFile.length;
   save(); go('#/medewerkers');
-  toast(`${p.fresh.length} nieuw toegevoegd` + (update && p.existing.length ? `, ${p.existing.length} bijgewerkt` : '') + (skip ? `, ${skip} overgeslagen (bestonden al)` : ''));
+  toast(T.rAdd(p.fresh.length) + (update && p.existing.length ? T.rUpd(p.existing.length) : '') + (skip ? T.rSkip(skip) : ''));
 }
 
 /* ---------- Excel export ---------- */
-const C = { dark: 'FF141B1F', green: 'FF1F8F6B', sub: 'FFE3F3ED', line: 'FFCFD6DB', zebra: 'FFF5F7F8', white: 'FFFFFFFF',
+const C = { dark: 'FF141B1F', slate: 'FF2B363D', green: 'FF1F8F6B', line: 'FFCFD6DB', zebra: 'FFF5F7F8', white: 'FFFFFFFF', mint: 'FF8FD9BF',
   exp: ['FFFBDCDC', 'FF9B1C1C'], warn: ['FFFFE2C2', 'FF8A4300'], soon: ['FFFFF3BF', 'FF6B5300'], ok: ['FFD9F0DF', 'FF1C5E33'] };
 const fill = argb => ({ type: 'pattern', pattern: 'solid', fgColor: { argb } });
 const border = (argb = C.line) => { const s = { style: 'thin', color: { argb } }; return { top: s, left: s, bottom: s, right: s }; };
@@ -562,30 +669,41 @@ async function logoBuffer() {
   if (!img.naturalWidth) return null;
   try { const r = await fetch(img.currentSrc || img.src); if (!r.ok) return null; return { buf: await r.arrayBuffer(), ratio: img.naturalWidth / img.naturalHeight }; } catch (e) { return null; }
 }
+// Titelblok in rij 1-3: donkere balk met logo, titel en groene lijn
+function titleBlock(wb, ws, nCols, title, sub, logo) {
+  for (let r = 1; r <= 2; r++) for (let c = 1; c <= nCols; c++) ws.getCell(r, c).fill = fill(C.dark);
+  for (let c = 1; c <= nCols; c++) ws.getCell(3, c).fill = fill(C.green);
+  ws.getRow(1).height = 32; ws.getRow(2).height = 20; ws.getRow(3).height = 5;
+  if (logo) ws.addImage(wb.addImage({ buffer: logo.buf, extension: 'png' }), { tl: { col: 0.15, row: 0.12 }, ext: { width: Math.round(54 * logo.ratio), height: 54 } });
+  ws.getCell('B1').value = title; ws.getCell('B1').font = { name: 'Calibri', size: 16, bold: true, color: { argb: C.white } }; ws.getCell('B1').alignment = { vertical: 'middle' };
+  ws.getCell('B2').value = sub; ws.getCell('B2').font = { name: 'Calibri', size: 10, color: { argb: C.mint } }; ws.getCell('B2').alignment = { vertical: 'top' };
+}
 async function exportXlsx(empty) {
   if (!needLib()) return;
   try {
-    const rows = empty ? [] : state.rows, s = state.settings;
+    const rows = empty ? [] : state.rows, s = state.settings, N = COLS.length, logo = await logoBuffer();
+    const sub = T.xlSub(fmt(todayIso()), s.warn, s.soon);
     const wb = new ExcelJS.Workbook(); wb.creator = 'Northguard Inspection'; wb.created = new Date();
-    const ws = wb.addWorksheet('Personeel', { views: [{ state: 'frozen', xSplit: 4, ySplit: HEADER_ROWS, zoomScale: 90 }],
-      pageSetup: { orientation: 'landscape', paperSize: 9, fitToPage: true, fitToWidth: 1, fitToHeight: 0, printTitlesRow: '1:4', margins: { left: .3, right: .3, top: .5, bottom: .5, header: .2, footer: .2 } },
-      headerFooter: { oddHeader: '&L&"Calibri,Bold"Northguard Inspection – Certificatenregister Termisol&R&D', oddFooter: '&LNorthguard Inspection B.V.&RPagina &P van &N' } });
+    const ws = wb.addWorksheet(T.xlSheet, { views: [{ state: 'frozen', xSplit: 4, ySplit: H_END, zoomScale: 90 }],
+      pageSetup: { orientation: 'landscape', paperSize: 9, fitToPage: true, fitToWidth: 1, fitToHeight: 0, printTitlesRow: `1:${H_END}`, margins: { left: .3, right: .3, top: .4, bottom: .5, header: .2, footer: .2 } },
+      headerFooter: { oddFooter: `&LNorthguard Inspection B.V.&C&D&R${T.xlPage}` } });
+    titleBlock(wb, ws, N, T.xlTitle, sub, logo);
     Object.entries(HEAD).forEach(([a, t]) => ws.getCell(a).value = t);
-    for (let r = 1; r <= HEADER_ROWS; r++) for (const c of COLS) {
-      const cell = ws.getCell(r, c.i + 1), last = r === HEADER_ROWS;
-      cell.fill = fill(last ? C.sub : C.dark);
-      cell.font = { name: 'Calibri', size: last ? 9 : 10, bold: true, italic: last, color: { argb: last ? 'FF17735A' : C.white } };
+    for (let r = H_TOP; r <= H_END; r++) for (const c of COLS) {
+      const cell = ws.getCell(r, c.i + 1);
+      cell.fill = fill(C.slate);
+      cell.font = { name: 'Calibri', size: 10, bold: true, color: { argb: C.white } };
       cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
-      cell.border = last ? { top: { style: 'medium', color: { argb: C.green } }, left: { style: 'thin', color: { argb: C.line } }, right: { style: 'thin', color: { argb: C.line } }, bottom: { style: 'thin', color: { argb: C.line } } } : border('FF3A474F');
+      cell.border = border('FF4A5961');
     }
     MERGES.forEach(m => ws.mergeCells(m));
-    [20, 20, 20, 18].forEach((h, i) => ws.getRow(i + 1).height = h);
+    for (let r = H_TOP; r <= H_END; r++) ws.getRow(r).height = 20;
     COLS.forEach(c => {
       const longest = Math.max(0, ...rows.map(r => String(fmt(r.v[c.k]) || '').length));
       ws.getColumn(c.i + 1).width = Math.min(34, Math.max(c.t === 'text' ? 13 : 14, longest + 3));
     });
     rows.forEach((r, n) => {
-      const row = ws.getRow(HEADER_ROWS + 1 + n); row.height = 18;
+      const row = ws.getRow(DATA + n); row.height = 18;
       COLS.forEach(c => {
         const cell = row.getCell(c.i + 1), v = r.v[c.k];
         if (isDate(v)) { cell.value = xdate(v); cell.numFmt = 'dd-mm-yyyy'; cell.alignment = { horizontal: 'center', vertical: 'middle' }; }
@@ -595,9 +713,9 @@ async function exportXlsx(empty) {
         if (n % 2) cell.fill = fill(C.zebra);
       });
     });
-    const lastRow = HEADER_ROWS + Math.max(rows.length, 1) + 300;
+    const lastRow = DATA + Math.max(rows.length, 1) + 300;
     COLS.filter(c => watched(c.k)).forEach(c => {
-      const a = c.k + (HEADER_ROWS + 1), num = `ISNUMBER(${a})`;
+      const a = c.k + DATA, num = `ISNUMBER(${a})`;
       const rule = (f, col, p) => ({ type: 'expression', priority: p, formulae: [f], style: { fill: { type: 'pattern', pattern: 'solid', bgColor: { argb: col[0] } }, font: { bold: true, color: { argb: col[1] } } } });
       ws.addConditionalFormatting({ ref: `${a}:${c.k}${lastRow}`, rules: [
         rule(`AND(${num},${a}<TODAY())`, C.exp, 1),
@@ -605,39 +723,31 @@ async function exportXlsx(empty) {
         rule(`AND(${num},${a}>TODAY()+${s.warn},${a}<=TODAY()+${s.soon})`, C.soon, 3),
         rule(`AND(${num},${a}>TODAY()+${s.soon})`, C.ok, 4)] });
     });
-    ws.autoFilter = { from: { row: HEADER_ROWS, column: 1 }, to: { row: HEADER_ROWS, column: COLS.length } };
+    ws.autoFilter = { from: { row: H_END, column: 1 }, to: { row: H_END, column: N } };
 
     if (!empty) {
-      const m = wb.addWorksheet('Meldingen', { views: [{ state: 'frozen', ySplit: 4, showGridLines: false }], pageSetup: { orientation: 'portrait', paperSize: 9, fitToPage: true, fitToWidth: 1, fitToHeight: 0 } });
-      m.columns = [{ width: 16 }, { width: 24 }, { width: 18 }, { width: 22 }, { width: 44 }, { width: 14 }, { width: 22 }];
-      for (let r = 1; r <= 2; r++) for (let c = 1; c <= 7; c++) m.getCell(r, c).fill = fill(C.dark);
-      m.getRow(1).height = 34; m.getRow(2).height = 20; m.getRow(3).height = 6;
-      for (let c = 1; c <= 7; c++) m.getCell(3, c).fill = fill(C.green);
-      const logo = await logoBuffer();
-      if (logo) m.addImage(wb.addImage({ buffer: logo.buf, extension: 'png' }), { tl: { col: 0.15, row: 0.12 }, ext: { width: Math.round(56 * logo.ratio), height: 56 } });
-      m.mergeCells('B1:G1'); m.getCell('B1').value = 'NORTHGUARD INSPECTION – Meldingen certificaten & opleidingen';
-      m.getCell('B1').font = { name: 'Calibri', size: 16, bold: true, color: { argb: C.white } }; m.getCell('B1').alignment = { vertical: 'middle' };
-      m.mergeCells('B2:G2'); m.getCell('B2').value = `Project Termisol · peildatum ${fmt(todayIso())} · oranje = verloopt binnen ${s.warn} dagen · geel = binnen ${s.soon} dagen`;
-      m.getCell('B2').font = { name: 'Calibri', size: 10, color: { argb: 'FF8FD9BF' } }; m.getCell('B2').alignment = { vertical: 'top' };
-      const hd = m.getRow(4); hd.values = ['Status', 'Company', 'Name', 'Family name', 'Certificaat / opleiding', 'Vervaldatum', 'Termijn']; hd.height = 22;
-      hd.eachCell(c => { c.fill = fill('FF2B363D'); c.font = { name: 'Calibri', size: 10, bold: true, color: { argb: C.white } }; c.alignment = { vertical: 'middle' }; c.border = border('FF3A474F'); });
+      const m = wb.addWorksheet(T.xlAlerts, { views: [{ state: 'frozen', ySplit: 4, showGridLines: false }], pageSetup: { orientation: 'portrait', paperSize: 9, fitToPage: true, fitToWidth: 1, fitToHeight: 0 } });
+      m.columns = [{ width: 16 }, { width: 24 }, { width: 18 }, { width: 22 }, { width: 46 }, { width: 14 }, { width: 22 }];
+      titleBlock(wb, m, 7, T.xlATitle, sub, logo);
+      const hd = m.getRow(4); hd.values = T.xlCols; hd.height = 22;
+      hd.eachCell(c => { c.fill = fill(C.slate); c.font = { name: 'Calibri', size: 10, bold: true, color: { argb: C.white } }; c.alignment = { vertical: 'middle' }; c.border = border('FF4A5961'); });
       const list = allItems().filter(x => x.s !== 'ok');
       list.forEach((x, n) => {
         const row = m.getRow(5 + n);
-        row.values = [ST[x.s], x.r.v.A || '', x.r.v.C || '', x.r.v.D || '', x.c.l, xdate(x.date), daysTxt(x.days)];
+        row.values = [T.st[x.s], x.r.v.A || '', x.r.v.C || '', x.r.v.D || '', cLabel(x.c), xdate(x.date), T.days(x.days)];
         for (let i = 1; i <= 7; i++) { const c = row.getCell(i); c.font = { name: 'Calibri', size: 10 }; c.border = border(); c.alignment = { vertical: 'middle' }; }
         row.getCell(6).numFmt = 'dd-mm-yyyy';
         [1, 6, 7].forEach(i => { row.getCell(i).fill = fill(C[x.s][0]); row.getCell(i).font = { name: 'Calibri', size: 10, bold: true, color: { argb: C[x.s][1] } }; });
       });
-      if (!list.length) m.getCell('A5').value = 'Geen meldingen.';
+      if (!list.length) m.getCell('A5').value = T.xlNone;
       else m.autoFilter = { from: { row: 4, column: 1 }, to: { row: 4, column: 7 } };
     }
     const blob = new Blob([await wb.xlsx.writeBuffer()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-    a.download = empty ? 'Northguard_sjabloon_certificaten.xlsx' : `Northguard_certificatenregister_Termisol_${todayIso()}.xlsx`;
+    a.download = empty ? T.xlTplFile : T.xlFile(todayIso());
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    toast(empty ? 'Sjabloon gedownload' : 'Excel gedownload');
-  } catch (e) { console.error(e); toast('Downloaden mislukt: ' + (e.message || e), true); }
+    toast(empty ? T.okTpl : T.okXls);
+  } catch (e) { console.error(e); toast(T.eExp + (e.message || e), true); }
 }
 
 /* ---------- Voorbeeldgegevens (fictief) ---------- */
@@ -647,18 +757,15 @@ function demo() {
     ['Sara', 'Proef', 'Scaffold inspector', 'Demo Steigerbouw BV'], ['Luca', 'Esempio', 'Monteur', 'Muster Gerüstbau GmbH']];
   const off = [[-12, 400, 250], [18, 700, 60], [300, 500, 800], [75, -3, 120], [600, 200, 27], [150, 900, 365], [45, 320, 500], [1000, 85, -40]];
   state.rows = P.map((p, i) => ({ id: newId(), v: { A: p[3], B: 'Yes', C: p[0], D: p[1], E: p[2], F: iso(1975 + i * 3, i + 1, 10 + i), G: 'DEMO' + (1000 + i),
-    H: 'VCA ' + (i % 3 ? 'Basis' : 'VOL'), I: addDays(off[i][0]), L: 'done', V: addDays(off[i][1]), AA: addDays(off[i][2]), AB: 'done',
-    AI: 'DemoBrand', AJ: 'H-' + (200 + i), AK: addDays(off[i][2] + 40), AL: 'DemoBrand', AM: 'L-' + (500 + i), AN: addDays(off[i][1] + 15),
+    H: 'VCA ' + (i % 3 ? 'Basis' : 'VOL'), I: addDays(off[i][0]), L: 'done', V: addDays(off[i][1]), Z: addDays(off[i][1] + 70), AB: addDays(off[i][2]), AC: 'done',
+    AJ: 'DemoBrand', AK: 'H-' + (200 + i), AL: addDays(off[i][2] + 40), AM: 'DemoBrand', AN: 'L-' + (500 + i), AO: addDays(off[i][1] + 15),
     [i % 2 ? 'P' : 'N']: addDays(off[i][0] + 200) } }));
   state.demo = true; save(); render();
 }
 
 /* ---------- Gebeurtenissen ---------- */
-const download = () => state.rows.length ? exportXlsx(false) : toast('Er zijn nog geen gegevens om te downloaden. Het lege sjabloon staat onder Instellingen.', true);
+const download = () => state.rows.length ? exportXlsx(false) : toast(T.eNoData, true);
 const actions = { upload: () => $('#file').click(), template: () => exportXlsx(true), download, demo, clear: clearAll, delete: deleteCurrent };
-$('#bUpload').onclick = actions.upload;
-$('#bDownload').onclick = download;
-$('#bSettings').onclick = openSettings;
 $('#file').onchange = e => { importFile(e.target.files[0]); e.target.value = ''; };
 const app = $('#app');
 app.addEventListener('click', e => {
