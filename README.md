@@ -1,0 +1,22 @@
+# Termisol – dashboard certificaten & opleidingen
+
+Statisch dashboard (geen server nodig) dat draait op GitHub Pages.
+
+## Bestanden
+- `index.html` – het dashboard
+- `exceljs.min.js` – bibliotheek voor het lezen en schrijven van Excel (moet naast `index.html` staan)
+
+## Online zetten met GitHub Pages
+1. Maak een repository aan op GitHub en upload `index.html` en `exceljs.min.js` naar de hoofdmap.
+2. Ga naar **Settings → Pages**.
+3. Kies bij **Source** voor *Deploy from a branch*, branch `main`, map `/ (root)` en klik **Save**.
+4. Na ongeveer een minuut staat het dashboard op `https://<gebruikersnaam>.github.io/<repository>/`.
+
+## Gebruik
+- **Excel uploaden**: het bestand moet dezelfde indeling hebben als het sjabloon (koppen in rij 1–4, gegevens vanaf rij 5, kolom A = `Company`). Slepen naar het venster werkt ook.
+- **Excel downloaden**: opgemaakt bestand met dezelfde kolommen, kleuren die in Excel zelf meelopen met de datum van vandaag, en een tabblad *Meldingen*. Dit bestand kan weer worden geüpload.
+- **Instellingen**: termijnen (standaard 30 en 90 dagen) en welke kolommen als vervaldatum worden bewaakt.
+
+## Privacy
+De gegevens worden alleen in de browser van de gebruiker bewaard (localStorage) en niet naar GitHub verstuurd.
+Zet het ingevulde Excel-bestand **niet** in de repository: het bevat geboortedatums en ID-/paspoortnummers.

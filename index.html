@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termisol – Certificaten & opleidingen</title>
+<style>
+:root{
+  --bg:#f3f4f1; --panel:#ffffff; --ink:#15212c; --muted:#5d6b78; --line:#dfe3e6; --navy:#12324a; --accent:#0d6a9c;
+  --exp-bg:#fbdcdc; --exp-fg:#9b1c1c; --exp:#c62828;
+  --warn-bg:#ffe2c2; --warn-fg:#8a4300; --warn:#e07a00;
+  --soon-bg:#fff3bf; --soon-fg:#6b5300; --soon:#c9a100;
+  --ok-bg:#d9f0df; --ok-fg:#1c5e33; --ok:#2e8b4f;
+  --radius:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}
+header.top{background:var(--navy);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto}
+.brand .mark{width:38px;height:38px;border-radius:8px;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:18px;letter-spacing:-.5px}
+.brand h1{font-size:17px;margin:0;font-weight:650;letter-spacing:.2px}
+.brand p{margin:0;font-size:12px;opacity:.75}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.btn:hover{border-color:#b9c2c9}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#0b5a85}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.btn.danger{color:var(--exp-fg);border-color:#e8b9b9}
+.btn.small{padding:5px 10px;font-size:13px}
+main{max-width:1500px;margin:0 auto;padding:20px 24px 60px}
+.banner{border-radius:var(--radius);padding:12px 16px;margin-bottom:16px;display:flex;gap:12px;align-items:center;font-weight:600}
+.banner.exp{background:var(--exp-bg);color:var(--exp-fg);border:1px solid #efb1b1}
+.banner.warn{background:var(--warn-bg);color:var(--warn-fg);border:1px solid #f3c58f}
+.banner.ok{background:var(--ok-bg);color:var(--ok-fg);border:1px solid #b5dcc0}
+.banner.demo{background:#e6eef5;color:#234;border:1px dashed #9db4c7;font-weight:500}
+.banner .dot{width:10px;height:10px;border-radius:50%;background:currentColor;flex:none}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;border-top:4px solid var(--navy);text-align:left;cursor:pointer}
+.kpi.active{box-shadow:0 0 0 2px var(--accent)}
+.kpi .n{font-size:30px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .l{color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.kpi .s{color:var(--muted);font-size:12.5px;margin-top:2px}
+.kpi.exp{border-top-color:var(--exp)} .kpi.exp .n{color:var(--exp-fg)}
+.kpi.warn{border-top-color:var(--warn)} .kpi.warn .n{color:var(--warn-fg)}
+.kpi.soon{border-top-color:var(--soon)} .kpi.soon .n{color:var(--soon-fg)}
+.kpi.ok{border-top-color:var(--ok)} .kpi.ok .n{color:var(--ok-fg)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.card>h2{margin:0;padding:12px 16px;font-size:14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.card>h2 .count{background:var(--bg);border-radius:20px;padding:1px 9px;font-size:12px;color:var(--muted)}
+.alerts{max-height:300px;overflow:auto}
+.alert{display:grid;grid-template-columns:110px minmax(140px,1.2fr) minmax(160px,1.6fr) 100px 130px;gap:12px;align-items:center;padding:8px 16px;border-bottom:1px solid #eef0f1;cursor:pointer;width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left}
+.alert:hover{background:#f7f9fa}
+.alert .who small{color:var(--muted);display:block}
+.alert .days{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;border-radius:20px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.exp .pill,.pill.exp,td .d.exp{background:var(--exp-bg);color:var(--exp-fg)}
+.pill.warn,td .d.warn{background:var(--warn-bg);color:var(--warn-fg)}
+.pill.soon,td .d.soon{background:var(--soon-bg);color:var(--soon-fg)}
+.pill.ok,td .d.ok{background:var(--ok-bg);color:var(--ok-fg)}
+.pill.none{background:#eceff1;color:var(--muted)}
+.toolbar{display:flex;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center}
+.toolbar input[type=search],.toolbar select{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:#fff}
+.toolbar input[type=search]{min-width:240px;flex:1;max-width:360px}
+.toolbar .sp{margin-left:auto}
+.tablewrap{overflow:auto;max-height:70vh}
+table{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid #eceff0;border-right:1px solid #f1f3f4;white-space:nowrap;text-align:left}
+thead th{position:sticky;background:#eef2f5;z-index:2;font-weight:650;font-size:12px;color:#33424f}
+thead tr.g th{top:0;background:var(--navy);color:#fff;text-align:center;letter-spacing:.4px;text-transform:uppercase;font-size:11px;height:28px}
+thead tr.c th{top:28px;vertical-align:bottom;white-space:normal;min-width:86px;max-width:150px;line-height:1.25}
+th.stick,td.stick{position:sticky;left:0;z-index:3;border-right:2px solid var(--line)}
+thead th.stick{z-index:5}
+td.stick{background:#fff;min-width:210px}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:#f5f9fc}
+td.stick b{display:block}
+td.stick small{color:var(--muted)}
+td.stick .pill{float:right;margin-left:8px}
+td .d{display:inline-block;border-radius:6px;padding:1px 8px;font-variant-numeric:tabular-nums;font-weight:600}
+td.dt{font-variant-numeric:tabular-nums}
+.empty{padding:56px 20px;text-align:center}
+.empty h2{margin:0 0 6px;font-size:20px}
+.empty p{color:var(--muted);max-width:520px;margin:0 auto 18px}
+.empty .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.legend{display:flex;gap:14px;flex-wrap:wrap;padding:10px 16px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line)}
+footer{color:var(--muted);font-size:12.5px;margin-top:18px;text-align:center}
+dialog{border:0;border-radius:12px;padding:0;width:min(920px,94vw);max-height:90vh;box-shadow:0 20px 60px rgba(0,0,0,.3);color:var(--ink)}
+dialog::backdrop{background:rgba(15,25,35,.5)}
+dialog form{display:flex;flex-direction:column;max-height:90vh}
+dialog header{padding:14px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+dialog header h3{margin:0;font-size:16px;margin-right:auto}
+dialog .body{padding:6px 20px 16px;overflow:auto}
+dialog .foot{padding:12px 20px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end}
+fieldset{border:0;padding:0;margin:14px 0 0}
+legend{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--accent);padding:0;margin-bottom:6px}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 12px}
+.fields label{display:flex;flex-direction:column;justify-content:flex-end;gap:3px;font-size:12px;color:var(--muted)}
+.fields input{border:1px solid var(--line);border-radius:7px;padding:6px 8px;color:var(--ink)}
+.fields input.exp{border-color:var(--exp);background:var(--exp-bg)}
+.fields input.warn{border-color:var(--warn);background:var(--warn-bg)}
+.fields input.soon{border-color:var(--soon);background:var(--soon-bg)}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 12px}
+.checks label{display:flex;gap:8px;align-items:center;font-size:13px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;z-index:99;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:90vw}
+.toast.err{background:var(--exp)}
+body.drag::after{content:"Laat het Excel-bestand hier los";position:fixed;inset:12px;border:3px dashed var(--accent);border-radius:16px;background:rgba(13,106,156,.12);display:grid;place-items:center;font-size:22px;font-weight:700;color:var(--navy);z-index:50;pointer-events:none}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.alert{grid-template-columns:1fr 1fr}.alert .days{text-align:left}main{padding:14px}}
+@media print{header.top .btn,.toolbar,footer,.banner.demo{display:none}.tablewrap,.alerts{max-height:none;overflow:visible}body{background:#fff}}
+</style>
+<script>function loadXlsxCdn(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';document.head.appendChild(s);}</script>
+<script src="exceljs.min.js" onerror="loadXlsxCdn()"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark">T</div>
+    <div><h1>Termisol – Certificaten &amp; opleidingen</h1><p id="sub">Personeelsoverzicht</p></div>
+  </div>
+  <button class="btn ghost" id="bSettings">Instellingen</button>
+  <button class="btn ghost" id="bTemplate">Leeg sjabloon</button>
+  <button class="btn ghost" id="bUpload">Excel uploaden</button>
+  <button class="btn primary" id="bDownload">Excel downloaden</button>
+  <input type="file" id="file" accept=".xlsx" hidden>
+</header>
+<main id="app"></main>
+
+<dialog id="dlgEdit"><form method="dialog" id="fEdit"></form></dialog>
+<dialog id="dlgSet"><form method="dialog" id="fSet"></form></dialog>
+<dialog id="dlgImp"><form method="dialog">
+  <header><h3>Excel importeren</h3></header>
+  <div class="body"><p id="impTxt"></p></div>
+  <div class="foot">
+    <button class="btn" value="cancel">Annuleren</button>
+    <button class="btn" value="add">Toevoegen aan bestaande</button>
+    <button class="btn primary" value="replace">Alles vervangen</button>
+  </div>
+</form></dialog>
+
+<script>
+"use strict";
+/* ---------- Kolomdefinitie: zelfde volgorde als het Excel-bestand (A t/m AN) ---------- */
+// t: text | date (geen bewaking) | any (tekst of datum) | exp (vervaldatum, standaard bewaakt)
+const DEF = [
+ ['Persoon','Company','text'],['Persoon','Present','text'],['Persoon','Name','text'],['Persoon','Family name','text'],
+ ['Persoon','Job','text'],['Persoon','Date of birth','date'],['Persoon','Id / passport','text'],
+ ['VCA','VCA certificate','any'],['VCA','VCA certificate – expires on','exp'],['VCA','Driving license','any'],
+ ['VCA','VCA – planned','any'],['VCA','VCA – done','any'],
+ ['Steigerbouw','Hulpmonteur Steigerbouw – done','any'],['Steigerbouw','Hulpmonteur – expire on','exp'],
+ ['Steigerbouw','Monteur Steigerbouw – planned','any'],['Steigerbouw','Monteur – expire on','exp'],
+ ['Steigerbouw','1e Monteur Steigerbouw – planned','any'],['Steigerbouw','1e Monteur – expire on','exp'],
+ ['Steigerbouw','Voorman Steigerbouw – expire on','exp'],['Steigerbouw','Voorman Steigerbouw – expire on (2)','exp'],
+ ['Certificaten','BHV – planned','any'],['Certificaten','BHV – valid up','exp'],
+ ['Certificaten','Scaffolder inspector – valid up','exp'],['Certificaten','Forklift – valid up','exp'],
+ ['Certificaten','Ladderlift – valid up','exp'],['Certificaten','Independent breathing system – valid up','exp'],
+ ['Certificaten','Maskfittest – valid up','exp'],['Certificaten','Grounding – done','any'],
+ ['Certificaten','Scaffold Acceptation – done','any'],
+ ['Permits & documenten','A1 doc','exp'],['Permits & documenten','Permit Maker','any'],
+ ['Permits & documenten','Permit Holder (VGHB 103) – expiration','exp'],
+ ['Permits & documenten','PSMS Training','any'],['Permits & documenten','Safety Straat','any'],
+ ['PBM','Harness – brand','text'],['PBM','Harness – serial','text'],['PBM','Harness – expire on','exp'],
+ ['PBM','Double Lanyard – brand','text'],['PBM','Double Lanyard – serial','text'],['PBM','Double Lanyard – expire on','exp']
+];
+const letter = i => (i < 26 ? '' : String.fromCharCode(64 + Math.floor(i / 26))) + String.fromCharCode(65 + i % 26);
+const COLS = DEF.map((d, i) => ({ k: letter(i), i, g: d[0], l: d[1], t: d[2] }));
+const COL = Object.fromEntries(COLS.map(c => [c.k, c]));
+
+/* Originele koppen (rij 1-4) voor de Excel-export */
+const HEAD = {A1:'Company',B1:'Present',C1:'Name',D1:'Family name',E1:'Job',F1:'Date of birth',G1:'Id / passport',I1:'VCA certificat expires on..',K1:'VCA',M1:'Hulpmonteur Steigerbouw',N1:'expire on',O1:'Monteur Steigerbouw',P1:'expire on',Q1:'1e Monteur Steigerbouw',R1:'expire on',S1:'Voorman Steigerbouw',U1:'(BHV) Emergency Response Officer',W1:'Scaffolder inspector',X1:'Forklift expires on.',Y1:'Ladderlift',Z1:'Independent breathing system',AA1:'Maskfittest',AB1:'Grounding',AC1:'Scaffold Acceptation',AD1:'A1 doc',AE1:'Permit Maker',AF1:'Permit Holder',AG1:'PSMSTraining',AH1:'Safety Straat',AI1:'Harness',AL1:'Double Lanyard',H2:'VCA',J2:'Driving',S2:'(expire on)',AF2:'(VGHB 103 trained)',AI2:'Brand',AJ2:'Serial',AK2:'Expire on',AL2:'Brand',AM2:'Serial',AN2:'Expire on',H3:'certificate',J3:'license',AF3:'-Expiration-',K4:'planned',L4:'done',M4:'done',O4:'planned',P4:'done',Q4:'planned',R4:'done',U4:'planned',V4:'Valid up',W4:'Valid up',X4:'Valid up',Y4:'Valid up',Z4:'Valid up',AA4:'Valid up',AB4:'done',AC4:'done'};
+const MERGES = ['A1:A3','B1:B3','C1:C3','D1:D3','E1:E3','F1:F3','G1:G3','I1:I3','K1:L3','M1:M3','N1:N3','O1:O3','P1:P3','Q1:Q3','R1:R3','S1:T1','S2:T2','S3:T3','U1:V3','W1:W3','X1:X3','Y1:Y3','Z1:Z3','AA1:AA3','AB1:AB3','AC1:AC3','AD1:AD3','AE1:AE3','AG1:AG3','AH1:AH3','AI1:AK1','AL1:AN1'];
+const HEADER_ROWS = 4;
+
+/* ---------- Opslag (alleen in deze browser) ---------- */
+const KEY = 'termisol-dashboard-v1';
+const state = { rows: [], demo: false, updated: null,
+  settings: { warn: 30, soon: 90, watch: Object.fromEntries(COLS.filter(c => c.t === 'exp').map(c => [c.k, true])) } };
+let mem = null;
+function load() {
+  let raw = mem;
+  try { raw = localStorage.getItem(KEY) || raw; } catch (e) {}
+  if (!raw) return;
+  try { const s = JSON.parse(raw); Object.assign(state, s); state.settings = Object.assign({ warn: 30, soon: 90, watch: {} }, s.settings); } catch (e) {}
+}
+function save() {
+  state.updated = new Date().toISOString();
+  mem = JSON.stringify(state);
+  try { localStorage.setItem(KEY, mem); } catch (e) { toast('Opslaan in de browser lukt niet; download het Excel om niets kwijt te raken.', true); }
+}
+const ui = { q: '', company: '', status: '', sort: 'urgent' };
+
+/* ---------- Datums ---------- */
+const ISO = /^\d{4}-\d{2}-\d{2}$/;
+const pad = n => String(n).padStart(2, '0');
+const iso = (y, m, d) => `${y}-${pad(m)}-${pad(d)}`;
+const isDate = v => typeof v === 'string' && ISO.test(v);
+const fmt = v => isDate(v) ? v.slice(8) + '-' + v.slice(5, 7) + '-' + v.slice(0, 4) : (v || '');
+function todayIso() { const t = new Date(); return iso(t.getFullYear(), t.getMonth() + 1, t.getDate()); }
+function addDays(n) { const t = new Date(); t.setDate(t.getDate() + n); return iso(t.getFullYear(), t.getMonth() + 1, t.getDate()); }
+const utc = v => Date.UTC(+v.slice(0, 4), +v.slice(5, 7) - 1, +v.slice(8));
+const daysLeft = v => Math.round((utc(v) - utc(todayIso())) / 864e5);
+function valid(y, m, d) { const t = new Date(Date.UTC(y, m - 1, d)); return y > 1900 && y < 2200 && t.getUTCMonth() === m - 1 && t.getUTCDate() === d; }
+// Tekst als 31-12-2026, 31/12/26, 31.12.2026 of 2026-12-31 -> ISO-datum; anders ongewijzigd
+function parseText(s) {
+  s = String(s).trim();
+  let m = s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2}|\d{4})$/);
+  if (m) { let y = +m[3]; if (y < 100) y += 2000; return valid(y, +m[2], +m[1]) ? iso(y, +m[2], +m[1]) : s; }
+  m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T ].*)?$/);
+  if (m) return valid(+m[1], +m[2], +m[3]) ? iso(+m[1], +m[2], +m[3]) : s;
+  return s;
+}
+function fromSerial(n) { const d = new Date(Math.round((n - 25569) * 864e5)); return iso(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()); }
+
+/* ---------- Status ---------- */
+const ST = { exp: 'Verlopen', warn: 'Verloopt snel', soon: 'Binnenkort', ok: 'Geldig', none: 'Geen datum' };
+const RANK = { exp: 0, warn: 1, soon: 2, ok: 3, none: 4 };
+const watched = k => !!state.settings.watch[k];
+function status(k, v) {
+  if (!watched(k) || !isDate(v)) return null;
+  const d = daysLeft(v);
+  return d < 0 ? 'exp' : d <= state.settings.warn ? 'warn' : d <= state.settings.soon ? 'soon' : 'ok';
+}
+function rowStatus(r) {
+  let best = 'none';
+  for (const c of COLS) { const s = status(c.k, r.v[c.k]); if (s && RANK[s] < RANK[best]) best = s; }
+  return best;
+}
+function allItems() {
+  const out = [];
+  for (const r of state.rows) for (const c of COLS) {
+    const s = status(c.k, r.v[c.k]);
+    if (s) out.push({ r, c, s, date: r.v[c.k], days: daysLeft(r.v[c.k]) });
+  }
+  return out.sort((a, b) => a.days - b.days);
+}
+const fullName = r => [r.v.C, r.v.D].filter(Boolean).join(' ') || '(naam onbekend)';
+const daysTxt = d => d < 0 ? `${-d} ${-d === 1 ? 'dag' : 'dagen'} verlopen` : d === 0 ? 'verloopt vandaag' : `nog ${d} ${d === 1 ? 'dag' : 'dagen'}`;
+
+/* ---------- Weergave ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let toastT;
+function toast(msg, err) {
+  document.querySelectorAll('.toast').forEach(t => t.remove());
+  const t = document.createElement('div'); t.className = 'toast' + (err ? ' err' : ''); t.textContent = msg; t.setAttribute('role', 'status');
+  document.body.appendChild(t); clearTimeout(toastT); toastT = setTimeout(() => t.remove(), err ? 7000 : 3500);
+}
+
+function render() {
+  const app = $('#app');
+  if (!state.rows.length) {
+    document.title = 'Termisol – Certificaten & opleidingen';
+    $('#sub').textContent = 'Personeelsoverzicht';
+    app.innerHTML = `<div class="card empty"><h2>Nog geen gegevens</h2>
+      <p>Upload het ingevulde Excel-bestand (zelfde indeling als het sjabloon) of sleep het naar dit venster. Je kunt ook eerst een leeg sjabloon downloaden of medewerkers handmatig toevoegen.</p>
+      <div class="row"><button class="btn primary" data-act="upload">Excel uploaden</button><button class="btn" data-act="template">Leeg sjabloon downloaden</button><button class="btn" data-act="add">Medewerker toevoegen</button><button class="btn" data-act="demo">Voorbeeld bekijken</button></div></div>
+      <footer>Gegevens blijven in deze browser staan. Er wordt niets naar GitHub of een server verstuurd.</footer>`;
+    return;
+  }
+  const items = allItems();
+  const cnt = { exp: 0, warn: 0, soon: 0, ok: 0 }, ppl = { exp: new Set(), warn: new Set(), soon: new Set(), ok: new Set() };
+  items.forEach(x => { cnt[x.s]++; ppl[x.s].add(x.r.id); });
+  document.title = (cnt.exp ? `(${cnt.exp}) ` : '') + 'Termisol – Certificaten & opleidingen';
+  $('#sub').textContent = `Peildatum ${fmt(todayIso())} · ${state.rows.length} medewerkers`;
+
+  let h = '';
+  if (state.demo) h += `<div class="banner demo">Dit zijn fictieve voorbeeldgegevens. <button class="btn small sp" data-act="clear" style="margin-left:auto">Voorbeeld verwijderen</button></div>`;
+  if (cnt.exp) h += `<div class="banner exp" role="alert"><span class="dot"></span>${cnt.exp} ${cnt.exp === 1 ? 'certificaat is' : 'certificaten zijn'} verlopen bij ${ppl.exp.size} ${ppl.exp.size === 1 ? 'medewerker' : 'medewerkers'}${cnt.warn ? ` · ${cnt.warn} verlopen binnen ${state.settings.warn} dagen` : ''}</div>`;
+  else if (cnt.warn) h += `<div class="banner warn" role="alert"><span class="dot"></span>${cnt.warn} ${cnt.warn === 1 ? 'certificaat verloopt' : 'certificaten verlopen'} binnen ${state.settings.warn} dagen</div>`;
+  else h += `<div class="banner ok"><span class="dot"></span>Geen verlopen certificaten</div>`;
+
+  const kpi = (cls, n, l, s, f) => `<button class="kpi ${cls}${f !== undefined && ui.status === f && f ? ' active' : ''}" data-filter="${f}"><div class="l">${l}</div><div class="n">${n}</div><div class="s">${s}</div></button>`;
+  const p = n => `${n} ${n === 1 ? 'medewerker' : 'medewerkers'}`;
+  h += `<div class="kpis">
+    ${kpi('', state.rows.length, 'Medewerkers', `${new Set(state.rows.map(r => r.v.A).filter(Boolean)).size} bedrijven`, '')}
+    ${kpi('exp', cnt.exp, 'Verlopen', p(ppl.exp.size), 'exp')}
+    ${kpi('warn', cnt.warn, `Binnen ${state.settings.warn} dagen`, p(ppl.warn.size), 'warn')}
+    ${kpi('soon', cnt.soon, `Binnen ${state.settings.soon} dagen`, p(ppl.soon.size), 'soon')}
+    ${kpi('ok', cnt.ok, 'Geldig', 'bewaakte datums', 'ok')}</div>`;
+
+  const attn = items.filter(x => x.s !== 'ok');
+  h += `<div class="grid"><section class="card"><h2>Meldingen <span class="count">${attn.length}</span></h2><div class="alerts">`;
+  h += attn.length ? attn.map(x => `<button class="alert" data-id="${x.r.id}"><span><span class="pill ${x.s}">${ST[x.s]}</span></span>
+      <span class="who"><b>${esc(fullName(x.r))}</b><small>${esc(x.r.v.A)}</small></span><span>${esc(x.c.l)}</span>
+      <span class="dt">${fmt(x.date)}</span><span class="days">${daysTxt(x.days)}</span></button>`).join('')
+    : `<div style="padding:18px 16px;color:var(--muted)">Niets dat binnen ${state.settings.soon} dagen verloopt.</div>`;
+  h += `</div></section>`;
+
+  const companies = [...new Set(state.rows.map(r => r.v.A).filter(Boolean))].sort();
+  h += `<section class="card"><div class="toolbar">
+    <input type="search" id="q" placeholder="Zoek op naam, bedrijf, functie of ID…" value="${esc(ui.q)}" aria-label="Zoeken">
+    <select id="fc" aria-label="Bedrijf"><option value="">Alle bedrijven</option>${companies.map(c => `<option${c === ui.company ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
+    <select id="fs" aria-label="Status"><option value="">Alle statussen</option>${Object.keys(ST).map(k => `<option value="${k}"${k === ui.status ? ' selected' : ''}>${ST[k]}</option>`).join('')}</select>
+    <select id="so" aria-label="Sorteren"><option value="urgent">Sorteer: urgentie</option><option value="name"${ui.sort === 'name' ? ' selected' : ''}>Sorteer: naam</option><option value="company"${ui.sort === 'company' ? ' selected' : ''}>Sorteer: bedrijf</option></select>
+    <button class="btn sp" data-act="add">+ Medewerker</button></div>
+    <div class="tablewrap" id="tw"></div>
+    <div class="legend"><span><span class="pill exp">Verlopen</span></span><span><span class="pill warn">≤ ${state.settings.warn} dagen</span></span><span><span class="pill soon">≤ ${state.settings.soon} dagen</span></span><span><span class="pill ok">Geldig</span></span><span>Klik op een rij om te bewerken.</span></div>
+  </section></div>
+  <footer>Gegevens blijven in deze browser staan; er wordt niets naar GitHub of een server verstuurd. Download regelmatig het Excel als back-up.${state.updated ? ' Laatst gewijzigd: ' + new Date(state.updated).toLocaleString('nl-NL') + '.' : ''}</footer>`;
+  app.innerHTML = h;
+  renderTable();
+}
+
+const TCOLS = COLS.filter(c => c.k !== 'C' && c.k !== 'D');
+function renderTable() {
+  const q = ui.q.trim().toLowerCase();
+  let rows = state.rows.map(r => ({ r, s: rowStatus(r) })).filter(x =>
+    (!ui.company || x.r.v.A === ui.company) &&
+    (!ui.status || (ui.status === 'none' || ui.status === x.s ? x.s === ui.status : COLS.some(c => status(c.k, x.r.v[c.k]) === ui.status))) &&
+    (!q || ['A', 'C', 'D', 'E', 'G'].some(k => String(x.r.v[k] || '').toLowerCase().includes(q))));
+  const nm = x => (String(x.r.v.D || '') + ' ' + String(x.r.v.C || '')).toLowerCase();
+  const firstDue = x => Math.min(...COLS.map(c => status(c.k, x.r.v[c.k]) ? daysLeft(x.r.v[c.k]) : 1e9));
+  rows.sort(ui.sort === 'name' ? (a, b) => nm(a).localeCompare(nm(b)) :
+    ui.sort === 'company' ? (a, b) => String(a.r.v.A || '').localeCompare(String(b.r.v.A || '')) || nm(a).localeCompare(nm(b)) :
+    (a, b) => RANK[a.s] - RANK[b.s] || firstDue(a) - firstDue(b) || nm(a).localeCompare(nm(b)));
+  const groups = []; TCOLS.forEach(c => { const g = groups[groups.length - 1]; g && g.g === c.g ? g.n++ : groups.push({ g: c.g, n: 1 }); });
+  let h = `<table><thead><tr class="g"><th class="stick">Medewerker</th>${groups.map(g => `<th colspan="${g.n}">${g.g}</th>`).join('')}</tr>
+    <tr class="c"><th class="stick">${rows.length} van ${state.rows.length}</th>${TCOLS.map(c => `<th>${esc(c.l.replace(/^Persoon – /, ''))}</th>`).join('')}</tr></thead><tbody>`;
+  h += rows.map(({ r, s }) => `<tr data-id="${r.id}" tabindex="0"><td class="stick"><span class="pill ${s}">${ST[s]}</span><b>${esc(fullName(r))}</b><small>${esc(r.v.A || '')}</small></td>` +
+    TCOLS.map(c => { const v = r.v[c.k], st = status(c.k, v);
+      return st ? `<td><span class="d ${st}" title="${daysTxt(daysLeft(v))}">${fmt(v)}</span></td>` : `<td${isDate(v) ? ' class="dt"' : ''}>${esc(fmt(v))}</td>`; }).join('') + '</tr>').join('');
+  if (!rows.length) h += `<tr><td class="stick" style="color:var(--muted)">Geen resultaten</td><td colspan="${TCOLS.length}"></td></tr>`;
+  $('#tw').innerHTML = h + '</tbody></table>';
+}
+
+/* ---------- Bewerken ---------- */
+let editId = null;
+function openEdit(id) {
+  editId = id;
+  const r = state.rows.find(x => x.id === id) || { v: {} };
+  const groups = [...new Set(COLS.map(c => c.g))];
+  $('#fEdit').innerHTML = `<header><h3>${id ? esc(fullName(r)) : 'Nieuwe medewerker'}</h3><button class="btn small" value="cancel" formnovalidate>Sluiten</button></header><div class="body">` +
+    groups.map(g => `<fieldset><legend>${g}</legend><div class="fields">` + COLS.filter(c => c.g === g).map(c => {
+      const v = r.v[c.k] || '', dateInput = c.t === 'exp' || c.t === 'date';
+      const useDate = dateInput && (v === '' || isDate(v));
+      return `<label>${esc(c.l)}<input name="${c.k}" class="${status(c.k, v) || ''}" ${useDate ? 'type="date"' : `type="text"${c.t !== 'text' ? ' placeholder="tekst of dd-mm-jjjj"' : ''}`} value="${esc(useDate ? v : fmt(v))}"></label>`;
+    }).join('') + '</div></fieldset>').join('') +
+    `</div><div class="foot">${id ? '<button class="btn danger" value="delete" style="margin-right:auto">Verwijderen</button>' : ''}<button class="btn" value="cancel" formnovalidate>Annuleren</button><button class="btn primary" value="save">Opslaan</button></div>`;
+  $('#dlgEdit').showModal();
+}
+$('#dlgEdit').addEventListener('close', e => {
+  const act = e.target.returnValue;
+  if (act === 'save') {
+    const v = {};
+    for (const c of COLS) { const raw = $('#fEdit').elements[c.k].value.trim(); if (raw) v[c.k] = c.t === 'text' ? raw : parseText(raw); }
+    if (!Object.keys(v).length) return;
+    if (editId) state.rows.find(x => x.id === editId).v = v; else state.rows.push({ id: newId(), v });
+    save(); render(); toast('Opgeslagen');
+  } else if (act === 'delete' && editId) {
+    const r = state.rows.find(x => x.id === editId);
+    if (confirm(`${fullName(r)} verwijderen uit het overzicht?`)) { state.rows = state.rows.filter(x => x.id !== editId); save(); render(); toast('Verwijderd'); }
+  }
+});
+let seq = 0;
+const newId = () => 'r' + Date.now().toString(36) + (seq++).toString(36);
+
+/* ---------- Instellingen ---------- */
+function openSettings() {
+  const s = state.settings;
+  $('#fSet').innerHTML = `<header><h3>Instellingen</h3></header><div class="body">
+    <fieldset><legend>Waarschuwingstermijnen</legend><div class="fields">
+      <label>Oranje: verloopt binnen (dagen)<input type="number" name="warn" min="1" max="365" value="${s.warn}" required></label>
+      <label>Geel: verloopt binnen (dagen)<input type="number" name="soon" min="1" max="730" value="${s.soon}" required></label></div></fieldset>
+    <fieldset><legend>Kolommen waarvan de datum als vervaldatum wordt bewaakt</legend><div class="checks">` +
+    COLS.filter(c => c.t === 'exp' || c.t === 'any').map(c => `<label><input type="checkbox" name="w_${c.k}"${s.watch[c.k] ? ' checked' : ''}> ${esc(c.l)}</label>`).join('') +
+    `</div></fieldset>
+    <fieldset><legend>Gegevens</legend><button class="btn danger" value="clear">Alle gegevens uit deze browser wissen</button></fieldset>
+    </div><div class="foot"><button class="btn" value="cancel" formnovalidate>Annuleren</button><button class="btn primary" value="save">Opslaan</button></div>`;
+  $('#dlgSet').showModal();
+}
+$('#dlgSet').addEventListener('close', e => {
+  const act = e.target.returnValue, f = $('#fSet').elements;
+  if (act === 'save') {
+    const w = Math.max(1, +f.warn.value || 30), so = Math.max(w + 1, +f.soon.value || 90);
+    state.settings.warn = w; state.settings.soon = so; state.settings.watch = {};
+    COLS.forEach(c => { if (f['w_' + c.k] && f['w_' + c.k].checked) state.settings.watch[c.k] = true; });
+    save(); render(); toast('Instellingen opgeslagen');
+  } else if (act === 'clear') clearAll();
+});
+function clearAll() {
+  if (!state.rows.length || confirm('Alle medewerkers uit deze browser wissen? Dit kan niet ongedaan worden gemaakt. Download eerst het Excel als je een kopie wilt bewaren.')) {
+    state.rows = []; state.demo = false; save(); render();
+  }
+}
+
+/* ---------- Excel import ---------- */
+function needLib() { if (window.ExcelJS) return true; toast('De Excel-module is niet geladen. Controleer of exceljs.min.js naast index.html staat.', true); return false; }
+function cellVal(cell, col) {
+  let v = cell.value;
+  if (v && typeof v === 'object' && !(v instanceof Date)) {
+    if (v.richText) v = v.richText.map(t => t.text).join('');
+    else if (v.result !== undefined) v = v.result;
+    else if (v.text !== undefined) v = v.text;
+    else if (v.error) v = '';
+    else if (v.formula || v.sharedFormula) v = '';
+    if (v && typeof v === 'object' && !(v instanceof Date)) v = v.error ? '' : String(v.text || '');
+  }
+  if (v == null || v === '') return '';
+  if (v instanceof Date) return isNaN(v) ? '' : iso(v.getUTCFullYear(), v.getUTCMonth() + 1, v.getUTCDate());
+  if (typeof v === 'number') return (col.t === 'exp' || col.t === 'date') && v > 20000 && v < 90000 ? fromSerial(v) : String(v);
+  if (typeof v === 'boolean') return v ? 'Ja' : 'Nee';
+  return col.t === 'text' ? String(v).trim() : parseText(v);
+}
+let pending = null;
+async function importFile(file) {
+  if (!file || !needLib()) return;
+  if (!/\.xlsx$/i.test(file.name)) return toast('Kies een .xlsx-bestand (sla een .xls of .csv eerst in Excel op als .xlsx).', true);
+  try {
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.load(await file.arrayBuffer());
+    const norm = c => String(cellVal(c, COL.A)).trim().toLowerCase();
+    let ws = null, hr = 0;
+    for (const s of wb.worksheets) { for (let r = 1; r <= 15 && !hr; r++) if (norm(s.getCell(r, 1)) === 'company') { ws = s; hr = r; } if (hr) break; }
+    if (!ws) throw new Error('Kolom A moet de kop "Company" hebben. Gebruik het sjabloon als uitgangspunt.');
+    const rows = [];
+    for (let r = hr + HEADER_ROWS; r <= ws.rowCount; r++) {
+      const row = ws.getRow(r), v = {};
+      COLS.forEach(c => { const x = cellVal(row.getCell(c.i + 1), c); if (x !== '') v[c.k] = x; });
+      if (Object.keys(v).length) rows.push({ id: newId(), v });
+    }
+    if (!rows.length) throw new Error(`Geen gegevensrijen gevonden onder de koppen (vanaf rij ${hr + HEADER_ROWS}).`);
+    if (!state.rows.length || state.demo) return applyImport(rows, 'replace');
+    pending = rows;
+    $('#impTxt').textContent = `"${file.name}" bevat ${rows.length} medewerkers. Er staan nu ${state.rows.length} medewerkers in het dashboard. Wil je die vervangen of de nieuwe rijen toevoegen?`;
+    $('#dlgImp').showModal();
+  } catch (e) { console.error(e); toast('Importeren mislukt: ' + (e.message || e), true); }
+}
+$('#dlgImp').addEventListener('close', e => { if (pending && e.target.returnValue !== 'cancel' && e.target.returnValue) applyImport(pending, e.target.returnValue); pending = null; });
+function applyImport(rows, mode) {
+  state.rows = mode === 'add' ? state.rows.concat(rows) : rows; state.demo = false;
+  save(); render(); toast(`${rows.length} medewerkers geïmporteerd`);
+}
+
+/* ---------- Excel export ---------- */
+const C = { navy: 'FF12324A', sub: 'FFDCE6EE', line: 'FFCFD6DB', zebra: 'FFF6F8F9', white: 'FFFFFFFF',
+  exp: ['FFFBDCDC', 'FF9B1C1C'], warn: ['FFFFE2C2', 'FF8A4300'], soon: ['FFFFF3BF', 'FF6B5300'], ok: ['FFD9F0DF', 'FF1C5E33'] };
+const fill = argb => ({ type: 'pattern', pattern: 'solid', fgColor: { argb } });
+const border = (argb = C.line) => { const s = { style: 'thin', color: { argb } }; return { top: s, left: s, bottom: s, right: s }; };
+const xdate = v => new Date(utc(v));
+async function exportXlsx(empty) {
+  if (!needLib()) return;
+  try {
+    const rows = empty ? [] : state.rows, s = state.settings;
+    const wb = new ExcelJS.Workbook(); wb.creator = 'Termisol dashboard'; wb.created = new Date();
+    const ws = wb.addWorksheet('Personeel', { views: [{ state: 'frozen', xSplit: 4, ySplit: HEADER_ROWS, zoomScale: 90 }],
+      pageSetup: { orientation: 'landscape', paperSize: 9, fitToPage: true, fitToWidth: 1, fitToHeight: 0, printTitlesRow: '1:4', margins: { left: .3, right: .3, top: .5, bottom: .5, header: .2, footer: .2 } },
+      headerFooter: { oddHeader: '&L&"Calibri,Bold"Termisol – Certificaten & opleidingen&R&D', oddFooter: '&CPagina &P van &N' } });
+    Object.entries(HEAD).forEach(([a, t]) => ws.getCell(a).value = t);
+    for (let r = 1; r <= HEADER_ROWS; r++) for (const c of COLS) {
+      const cell = ws.getCell(r, c.i + 1), last = r === HEADER_ROWS;
+      cell.fill = fill(last ? C.sub : C.navy);
+      cell.font = { name: 'Calibri', size: last ? 9 : 10, bold: true, italic: last, color: { argb: last ? C.navy : C.white } };
+      cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+      cell.border = border(last ? C.line : 'FF3D5A70');
+    }
+    MERGES.forEach(m => ws.mergeCells(m));
+    [20, 20, 20, 18].forEach((h, i) => ws.getRow(i + 1).height = h);
+    COLS.forEach(c => {
+      const longest = Math.max(0, ...rows.map(r => String(fmt(r.v[c.k]) || '').length));
+      ws.getColumn(c.i + 1).width = Math.min(34, Math.max(c.t === 'text' ? 13 : 14, longest + 3));
+    });
+    rows.forEach((r, n) => {
+      const row = ws.getRow(HEADER_ROWS + 1 + n); row.height = 18;
+      COLS.forEach(c => {
+        const cell = row.getCell(c.i + 1), v = r.v[c.k];
+        if (isDate(v)) { cell.value = xdate(v); cell.numFmt = 'dd-mm-yyyy'; cell.alignment = { horizontal: 'center', vertical: 'middle' }; }
+        else { cell.value = v || null; cell.alignment = { vertical: 'middle', horizontal: c.i < 7 || c.t === 'text' ? 'left' : 'center' }; }
+        cell.font = { name: 'Calibri', size: 10, bold: c.k === 'C' || c.k === 'D' };
+        cell.border = border();
+        if (n % 2) cell.fill = fill(C.zebra);
+      });
+    });
+    const lastRow = HEADER_ROWS + Math.max(rows.length, 1) + 300;
+    COLS.filter(c => watched(c.k)).forEach(c => {
+      const a = c.k + (HEADER_ROWS + 1), num = `ISNUMBER(${a})`;
+      const rule = (f, col, p) => ({ type: 'expression', priority: p, formulae: [f], style: { fill: { type: 'pattern', pattern: 'solid', bgColor: { argb: col[0] } }, font: { bold: true, color: { argb: col[1] } } } });
+      ws.addConditionalFormatting({ ref: `${a}:${c.k}${lastRow}`, rules: [
+        rule(`AND(${num},${a}<TODAY())`, C.exp, 1),
+        rule(`AND(${num},${a}>=TODAY(),${a}<=TODAY()+${s.warn})`, C.warn, 2),
+        rule(`AND(${num},${a}>TODAY()+${s.warn},${a}<=TODAY()+${s.soon})`, C.soon, 3),
+        rule(`AND(${num},${a}>TODAY()+${s.soon})`, C.ok, 4)] });
+    });
+    ws.autoFilter = { from: { row: HEADER_ROWS, column: 1 }, to: { row: HEADER_ROWS, column: COLS.length } };
+
+    if (!empty) {
+      const m = wb.addWorksheet('Meldingen', { views: [{ state: 'frozen', ySplit: 4 }], pageSetup: { orientation: 'portrait', paperSize: 9, fitToPage: true, fitToWidth: 1, fitToHeight: 0 } });
+      m.columns = [{ width: 16 }, { width: 22 }, { width: 18 }, { width: 22 }, { width: 44 }, { width: 14 }, { width: 22 }];
+      m.mergeCells('A1:G1'); m.getCell('A1').value = 'Termisol – Meldingen certificaten & opleidingen';
+      m.getCell('A1').font = { name: 'Calibri', size: 16, bold: true, color: { argb: C.navy } }; m.getRow(1).height = 28;
+      m.mergeCells('A2:G2'); m.getCell('A2').value = `Peildatum ${fmt(todayIso())} · oranje = verloopt binnen ${s.warn} dagen · geel = binnen ${s.soon} dagen`;
+      m.getCell('A2').font = { name: 'Calibri', size: 10, italic: true, color: { argb: 'FF5D6B78' } };
+      const hd = m.getRow(4); hd.values = ['Status', 'Company', 'Name', 'Family name', 'Certificaat / opleiding', 'Vervaldatum', 'Termijn']; hd.height = 20;
+      hd.eachCell(c => { c.fill = fill(C.navy); c.font = { name: 'Calibri', size: 10, bold: true, color: { argb: C.white } }; c.alignment = { vertical: 'middle' }; c.border = border('FF3D5A70'); });
+      const list = allItems().filter(x => x.s !== 'ok');
+      list.forEach((x, n) => {
+        const row = m.getRow(5 + n);
+        row.values = [ST[x.s], x.r.v.A || '', x.r.v.C || '', x.r.v.D || '', x.c.l, xdate(x.date), daysTxt(x.days)];
+        row.eachCell({ includeEmpty: true }, (c, i) => { if (i > 7) return; c.font = { name: 'Calibri', size: 10 }; c.border = border(); c.alignment = { vertical: 'middle' }; });
+        row.getCell(6).numFmt = 'dd-mm-yyyy';
+        [1, 6, 7].forEach(i => { row.getCell(i).fill = fill(C[x.s][0]); row.getCell(i).font = { name: 'Calibri', size: 10, bold: true, color: { argb: C[x.s][1] } }; });
+      });
+      if (!list.length) m.getCell('A5').value = 'Geen meldingen.';
+      else m.autoFilter = { from: { row: 4, column: 1 }, to: { row: 4, column: 7 } };
+    }
+    const blob = new Blob([await wb.xlsx.writeBuffer()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = empty ? 'Termisol_sjabloon.xlsx' : `Termisol_certificaten_${todayIso()}.xlsx`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    toast(empty ? 'Sjabloon gedownload' : 'Excel gedownload');
+  } catch (e) { console.error(e); toast('Downloaden mislukt: ' + (e.message || e), true); }
+}
+
+/* ---------- Voorbeeldgegevens (fictief) ---------- */
+function demo() {
+  const P = [['Jan', 'Voorbeeld', 'Voorman', 'Demo Steigerbouw BV'], ['Piet', 'Test', 'Monteur', 'Demo Steigerbouw BV'], ['Anna', 'Fictief', '1e Monteur', 'Demo Steigerbouw BV'],
+    ['Marek', 'Przyklad', 'Hulpmonteur', 'Sample Scaffolding Sp.'], ['Tomasz', 'Wzor', 'Monteur', 'Sample Scaffolding Sp.'], ['Ion', 'Exemplu', 'Hulpmonteur', 'Sample Scaffolding Sp.'],
+    ['Sara', 'Proef', 'Scaffold inspector', 'Demo Steigerbouw BV'], ['Luca', 'Esempio', 'Monteur', 'Muster Gerüstbau GmbH']];
+  const off = [[-12, 400, 250], [18, 700, 60], [300, 500, 800], [75, -3, 120], [600, 200, 27], [150, 900, 365], [45, 320, 500], [1000, 85, -40]];
+  state.rows = P.map((p, i) => ({ id: newId(), v: { A: p[3], B: 'Yes', C: p[0], D: p[1], E: p[2], F: iso(1975 + i * 3, i + 1, 10 + i), G: 'DEMO' + (1000 + i),
+    H: 'VCA ' + (i % 3 ? 'Basis' : 'VOL'), I: addDays(off[i][0]), L: 'done', V: addDays(off[i][1]), AA: addDays(off[i][2]), AB: 'done',
+    AI: 'DemoBrand', AJ: 'H-' + (200 + i), AK: addDays(off[i][2] + 40), AL: 'DemoBrand', AM: 'L-' + (500 + i), AN: addDays(off[i][1] + 15),
+    [i % 2 ? 'P' : 'N']: addDays(off[i][0] + 200) } }));
+  state.demo = true; save(); render();
+}
+
+/* ---------- Gebeurtenissen ---------- */
+const actions = { upload: () => $('#file').click(), template: () => exportXlsx(true), add: () => openEdit(null), demo, clear: clearAll };
+$('#bUpload').onclick = actions.upload;
+$('#bTemplate').onclick = actions.template;
+$('#bDownload').onclick = () => state.rows.length ? exportXlsx(false) : toast('Er zijn nog geen gegevens om te downloaden. Gebruik "Leeg sjabloon".', true);
+$('#bSettings').onclick = openSettings;
+$('#file').onchange = e => { importFile(e.target.files[0]); e.target.value = ''; };
+$('#app').addEventListener('click', e => {
+  const act = e.target.closest('[data-act]'); if (act) return actions[act.dataset.act]();
+  const k = e.target.closest('.kpi'); if (k) { ui.status = ui.status === k.dataset.filter ? '' : k.dataset.filter; return render(); }
+  const row = e.target.closest('[data-id]'); if (row) openEdit(row.dataset.id);
+});
+$('#app').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('tr[data-id]')) openEdit(e.target.dataset.id); });
+$('#app').addEventListener('input', e => { if (e.target.id === 'q') { ui.q = e.target.value; renderTable(); } });
+$('#app').addEventListener('change', e => {
+  if (e.target.id === 'fc') ui.company = e.target.value; else if (e.target.id === 'fs') ui.status = e.target.value; else if (e.target.id === 'so') ui.sort = e.target.value; else return;
+  e.target.id === 'fs' ? render() : renderTable();
+});
+let dragN = 0;
+addEventListener('dragenter', e => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) { dragN++; document.body.classList.add('drag'); } });
+addEventListener('dragleave', () => { if (--dragN <= 0) { dragN = 0; document.body.classList.remove('drag'); } });
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', e => { e.preventDefault(); dragN = 0; document.body.classList.remove('drag'); if (e.dataTransfer.files[0]) importFile(e.dataTransfer.files[0]); });
+
+load(); render();
+</script>
+</body>
+</html>
