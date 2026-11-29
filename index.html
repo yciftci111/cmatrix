@@ -193,7 +193,7 @@ function logoErr(i){var r='https://yciftci111.github.io/northguardcom/shield-ins
 <script>
 "use strict";
 /* ---------- Kolomdefinitie: zelfde volgorde als het Excel-bestand (A t/m AO) ---------- */
-// [groep, type, label EN, label NL, toevoeging]   type: text | date | any (tekst of datum) | exp (vervaldatum, standaard bewaakt)
+// [groep, type, label EN, label NL, toevoeging]   type: text | date | any (tekst of datum) | exp (vervaldatum, standaard bewaakt) | perm (datum behaald, onbeperkt geldig: verloopt nooit)
 const DEF = [
  [0,'text','Company','Bedrijf'],[0,'text','Present','Aanwezig'],[0,'text','Name','Voornaam'],[0,'text','Family name','Achternaam'],
  [0,'text','Job','Functie'],[0,'date','Date of birth','Geboortedatum'],[0,'text','Id / passport','ID / paspoort'],
@@ -209,14 +209,14 @@ const DEF = [
  [3,'exp','Independent breathing system','Onafhankelijke adembescherming','valid'],
  [3,'exp','Mask fit test','Maskerfittest','valid'],[3,'any','Grounding','Aarding','done'],[3,'any','Scaffold acceptation','Steigeracceptatie','done'],
  [4,'exp','A1 doc','A1-document','exp'],[4,'any','Permit Maker','Permit Maker'],[4,'exp','Permit Holder (VGHB 103)','Permit Holder (VGHB 103)','exp'],
- [4,'any','PSMS Training','PSMS-training'],[4,'any','Safety Straat','Safety Straat'],
+ [4,'perm','PSMS Training','PSMS-training','perm'],[4,'any','Safety Straat','Safety Straat'],
  [5,'text','Harness','Harnasgordel','brand'],[5,'text','Harness','Harnasgordel','serial'],[5,'exp','Harness','Harnasgordel','exp'],
  [5,'text','Double lanyard','Dubbele vanglijn','brand'],[5,'text','Double lanyard','Dubbele vanglijn','serial'],[5,'exp','Double lanyard','Dubbele vanglijn','exp']
 ];
 const GROUP_NAMES = { nl: ['Persoonsgegevens', 'VCA & rijbewijs', 'Steigerbouw', 'Certificaten', 'Permits & documenten', 'PBM'],
                       en: ['Personal details', 'VCA & driving licence', 'Scaffolding', 'Certificates', 'Permits & documents', 'PPE'] };
-const HINTS = { nl: { exp: 'vervalt op', exp2: 'vervalt op (2)', valid: 'geldig tot', planned: 'gepland', done: 'behaald', brand: 'merk', serial: 'serienummer' },
-                en: { exp: 'expires on', exp2: 'expires on (2)', valid: 'valid until', planned: 'planned', done: 'done', brand: 'brand', serial: 'serial no.' } };
+const HINTS = { nl: { exp: 'vervalt op', exp2: 'vervalt op (2)', valid: 'geldig tot', planned: 'gepland', done: 'behaald', perm: 'behaald · onbeperkt geldig', brand: 'merk', serial: 'serienummer' },
+                en: { exp: 'expires on', exp2: 'expires on (2)', valid: 'valid until', planned: 'planned', done: 'done', perm: 'obtained · valid indefinitely', brand: 'brand', serial: 'serial no.' } };
 const FULL = { AL: 1, AO: 1 };   // velden over de volle breedte van het blok
 const letter = i => (i < 26 ? '' : String.fromCharCode(64 + Math.floor(i / 26))) + String.fromCharCode(65 + i % 26);
 const COLS = DEF.map((d, i) => ({ k: letter(i), i, g: d[0], t: d[1], en: d[2], nl: d[3], h: d[4] }));
@@ -373,7 +373,7 @@ function fromSerial(n) { const d = new Date(Math.round((n - 25569) * 864e5)); re
 /* ---------- Status ---------- */
 const STK = ['exp', 'warn', 'soon', 'ok', 'none'];
 const RANK = { exp: 0, warn: 1, soon: 2, ok: 3, none: 4 };
-const watched = k => !!state.settings.watch[k];
+const watched = k => COL[k].t !== 'perm' && !!state.settings.watch[k];
 function status(k, v) {
   if (!watched(k) || !isDate(v)) return null;
   const d = daysLeft(v);
@@ -533,6 +533,7 @@ function renderTable() {
     <tr class="c"><th class="stick">${T.xOfY(rows.length, state.rows.length)}</th>${TCOLS.map(c => `<th>${esc(cLabel(c))}</th>`).join('')}</tr></thead><tbody>`;
   h += rows.map(({ r, s }) => { const e = empOf(r); return `<tr data-id="${r.id}" tabindex="0" class="${e}"><td class="stick"><span class="pill ${e === 'left' ? 'left' : s}">${e === 'left' ? T.es.left : T.st[s]}</span><b>${esc(fullName(r))}</b><small>${esc(r.v.A || '')}${e === 'start' ? ` · <span style="color:var(--green-d);font-weight:600">${T.es.start}</span>` : ''}</small></td>` +
     TCOLS.map(c => { const v = r.v[c.k], st = e === 'left' ? null : status(c.k, v);
+      if (c.t === 'perm' && isDate(v) && e !== 'left') return `<td><span class="d ok" title="${esc(cHint(c))}">${fmt(v)}</span></td>`;
       return st ? `<td><span class="d ${st}" title="${T.days(daysLeft(v))}">${fmt(v)}</span></td>` : `<td${isDate(v) ? ' class="dt"' : ''}>${esc(fmt(v))}</td>`; }).join('') + '</tr>'; }).join('');
   if (!rows.length) h += `<tr><td class="stick" style="color:var(--muted)">${T.noRes}</td><td colspan="${TCOLS.length}"></td></tr>`;
   $('#tw').innerHTML = h + '</tbody></table>';
@@ -547,7 +548,7 @@ function renderForm() {
     `${viewId && emp !== 'active' ? `<span class="chip ${emp}">${T.es[emp]}</span>` : ''}${emp !== 'left' ? `<span class="chip ${st && st !== 'none' ? st : ''}">${viewId ? T.st[st] : T.chipNew}</span>` : ''}<a class="btn" href="#/medewerkers">${T.back}</a>`);
   h += `<form class="form" id="fEmp" novalidate autocomplete="off"><datalist id="dlA">${list('A')}</datalist><datalist id="dlE">${list('E')}</datalist>` +
     GROUP_NAMES.nl.map((_, g) => `<section class="panel"><h2>${esc(gName(g))}</h2><div class="fields">` + COLS.filter(c => c.g === g).map(c => {
-      const v = r.v[c.k] || '', dateInput = c.t === 'exp' || c.t === 'date';
+      const v = r.v[c.k] || '', dateInput = c.t === 'exp' || c.t === 'date' || c.t === 'perm';
       const useDate = dateInput && (v === '' || isDate(v));
       if (c.k === 'B') return `<label><span>${T.employment}</span><select name="__e">${ES.map(k => `<option value="${k}"${k === emp ? ' selected' : ''}>${T.es[k]}</option>`).join('')}</select></label>`;
       const extra = c.k === 'A' ? ' list="dlA"' : c.k === 'E' ? ' list="dlE"' : '';
@@ -621,7 +622,7 @@ function cellVal(cell, col) {
   }
   if (v == null || v === '') return '';
   if (v instanceof Date) return isNaN(v) ? '' : iso(v.getUTCFullYear(), v.getUTCMonth() + 1, v.getUTCDate());
-  if (typeof v === 'number') return (col.t === 'exp' || col.t === 'date') && v > 20000 && v < 90000 ? fromSerial(v) : String(v);
+  if (typeof v === 'number') return (col.t === 'exp' || col.t === 'date' || col.t === 'perm') && v > 20000 && v < 90000 ? fromSerial(v) : String(v);
   if (typeof v === 'boolean') return v ? 'Ja' : 'Nee';
   return col.t === 'text' ? String(v).trim() : parseText(v);
 }
