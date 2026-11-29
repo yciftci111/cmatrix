@@ -254,7 +254,7 @@ const TXT = {
   impGo: 'Importeren', more: n => `… en ${n} meer`, impOld: 'Dit bestand heeft de oude indeling zonder de kolom Kewazo ladderlift; de kolommen zijn automatisch goed gezet.',
   rAdd: n => `${n} nieuw toegevoegd`, rUpd: n => `, ${n} bijgewerkt`, rSkip: n => `, ${n} overgeslagen (bestonden al)`,
   eLib: 'De Excel-module is niet geladen. Controleer of exceljs.min.js naast index.html staat.', eXlsx: 'Kies een .xlsx-bestand (sla een .xls of .csv eerst in Excel op als .xlsx).',
-  eHead: 'Kolom A moet de kop "Company" hebben. Gebruik het sjabloon als uitgangspunt.', eRows: r => `Geen gegevensrijen gevonden onder de koppen (vanaf rij ${r}).`,
+  eHead: 'Geen koprij gevonden. Het bestand moet een cel met de kop "Company" bevatten, met daarnaast Present, Name, Family name enzovoort.', eRows: r => `Geen gegevensrijen gevonden onder de koppen (vanaf rij ${r}).`,
   eImp: 'Importeren mislukt: ', eExp: 'Downloaden mislukt: ', eNoData: 'Er zijn nog geen gegevens om te downloaden. Het lege sjabloon staat onder Instellingen.', eStore: 'Opslaan in de browser lukt niet; download het Excel om niets kwijt te raken.',
   okTpl: 'Sjabloon gedownload', okXls: 'Excel gedownload',
   xlSheet: 'Personeel', xlAlerts: 'Meldingen', xlTitle: 'NORTHGUARD INSPECTION – Certificatenregister', xlATitle: 'NORTHGUARD INSPECTION – Meldingen certificaten & opleidingen',
@@ -293,7 +293,7 @@ const TXT = {
   impGo: 'Import', more: n => `… and ${n} more`, impOld: 'This file uses the old layout without the Kewazo ladderlift column; the columns were aligned automatically.',
   rAdd: n => `${n} new added`, rUpd: n => `, ${n} updated`, rSkip: n => `, ${n} skipped (already existed)`,
   eLib: 'The Excel module is not loaded. Check that exceljs.min.js is next to index.html.', eXlsx: 'Choose an .xlsx file (save an .xls or .csv as .xlsx in Excel first).',
-  eHead: 'Column A must have the header "Company". Use the template as a starting point.', eRows: r => `No data rows found below the headers (from row ${r}).`,
+  eHead: 'No header row found. The file must contain a cell with the header "Company", followed by Present, Name, Family name and so on.', eRows: r => `No data rows found below the headers (from row ${r}).`,
   eImp: 'Import failed: ', eExp: 'Download failed: ', eNoData: 'There is no data to download yet. The empty template is under Settings.', eStore: 'Saving in the browser failed; download the Excel so nothing is lost.',
   okTpl: 'Template downloaded', okXls: 'Excel downloaded',
   xlSheet: 'Personnel', xlAlerts: 'Alerts', xlTitle: 'NORTHGUARD INSPECTION – Certificate register', xlATitle: 'NORTHGUARD INSPECTION – Certificate & training alerts',
@@ -612,13 +612,20 @@ async function importFile(file) {
   try {
     const wb = new ExcelJS.Workbook();
     await wb.xlsx.load(await file.arrayBuffer());
-    const txt = c => String(cellVal(c, COL.A)).trim().toLowerCase();
-    let ws = null, hr = 0;
-    for (const s of wb.worksheets) { for (let r = 1; r <= 20 && !hr; r++) if (txt(s.getCell(r, 1)) === 'company') { ws = s; hr = r; } if (hr) break; }
-    if (!ws) throw new Error(T.eHead);
+    const txt = c => String(cellVal(c, COL.A)).replace(/\s+/g, ' ').trim().toLowerCase();
+    // Koprij zoeken: de cel "Company" mag op elke rij (1-80) en in elke kolom (A-T) staan, op elk tabblad.
+    // Lukt dat niet, dan zoeken we "Family name" (staat drie kolommen rechts van Company).
+    let ws = null, hr = 0, off = 0;
+    const scan = (words, shift) => {
+      for (const s of wb.worksheets) for (let r = 1; r <= Math.min(80, s.rowCount); r++) for (let c = 1; c <= 20; c++)
+        if (words.includes(txt(s.getCell(r, c))) && c - shift >= 1) { ws = s; hr = r; off = c - shift - 1; return true; }
+      return false;
+    };
+    if (!scan(['company', 'bedrijf', 'firma'], 0) && !scan(['family name', 'familyname', 'achternaam', 'surname'], 3)) throw new Error(T.eHead);
     // Oude indeling (zonder Kewazo ladderlift in kolom Z)? Dan staan de kolommen daarna één plaats eerder.
-    const oldLayout = !/kewazo/.test(txt(ws.getCell(hr, KEWAZO + 1)));
-    const src = c => !oldLayout ? c.i + 1 : c.i < KEWAZO ? c.i + 1 : c.i === KEWAZO ? 0 : c.i;
+    let oldLayout = true;
+    for (let r = hr; r <= hr + 2; r++) if (/kewazo/.test(txt(ws.getCell(r, off + KEWAZO + 1)))) oldLayout = false;
+    const src = c => off + (!oldLayout ? c.i + 1 : c.i < KEWAZO ? c.i + 1 : c.i === KEWAZO ? -off : c.i);
     const read = r => { const row = ws.getRow(r), v = {}; COLS.forEach(c => { const n = src(c); if (!n) return; const x = cellVal(row.getCell(n), c); if (x !== '') v[c.k] = x; }); return v; };
     // De kop is drie rijen; de oude indeling had daaronder nog een rij "planned / done / valid up"
     let start = hr + 3;
