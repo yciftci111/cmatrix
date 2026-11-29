@@ -90,6 +90,9 @@ h1{font-family:var(--cond);text-transform:uppercase;font-size:38px;line-height:1
 .pill.soon,td .d.soon{background:var(--soon-bg);color:var(--soon-fg)}
 .pill.ok,td .d.ok{background:var(--ok-bg);color:var(--ok-fg)}
 .pill.none{background:#eceff1;color:var(--muted)}
+.pill.left{background:var(--ink);color:#fff}
+.pill.start{background:#fff;color:var(--green-d);box-shadow:inset 0 0 0 1.5px var(--green)}
+.chip.left{background:var(--ink);color:#fff;border-color:var(--ink)}.chip.start{color:var(--green-d);border-color:var(--green)}
 .mini{border-collapse:collapse;font-size:14px;width:calc(100% - 40px);margin-bottom:10px!important}
 .mini th,.mini td{padding:8px 0 8px 12px;border-bottom:1px solid #eef0f1;text-align:right;white-space:nowrap}
 .mini th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
@@ -109,12 +112,15 @@ table.big{border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:1
 .big thead tr.c th{top:30px;vertical-align:bottom;white-space:normal;min-width:88px;max-width:150px;line-height:1.25}
 .big th.stick,.big td.stick{position:sticky;left:0;z-index:3;border-right:2px solid var(--line)}
 .big thead th.stick{z-index:5}
-.big td.stick{background:#fff;min-width:240px}
+.big td.stick{background:#fff;min-width:280px;white-space:normal}
 .big tbody tr{cursor:pointer}
 .big tbody tr:hover td{background:#f3f9f6}
 .big td.stick b{display:block}
 .big td.stick small{color:var(--muted)}
 .big td.stick .pill{float:right;margin-left:8px}
+.big tr.left td{color:#8b969d}
+.big tr.left td.stick{box-shadow:inset 6px 0 0 var(--ink);padding-left:16px}
+.big tr.start td.stick{box-shadow:inset 6px 0 0 var(--green);padding-left:16px}
 td .d{display:inline-block;border-radius:2px;padding:1px 8px;font-variant-numeric:tabular-nums;font-weight:600}
 td.dt,.dt{font-variant-numeric:tabular-nums}
 .legend{display:flex;gap:14px;flex-wrap:wrap;padding:10px 16px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
@@ -133,6 +139,7 @@ td.dt,.dt{font-variant-numeric:tabular-nums}
 .fields label i{font-style:normal;font-weight:400;color:var(--muted)}
 .fields label .req{color:var(--exp)}
 .fields input{border:1px solid var(--field);border-radius:2px;padding:9px 10px;color:var(--ink);background:#fff;font-size:15px;font-weight:400;width:100%}
+  .fields select{border:1px solid var(--field);border-radius:2px;padding:9px 10px;color:var(--ink);background:#fff;font-size:15px;font-weight:400;width:100%}
 .fields input::placeholder{color:#9aa5ac}
 .fields input.exp{border-color:var(--exp);background:var(--exp-bg)}
 .fields input.warn{border-color:var(--warn);background:var(--warn-bg)}
@@ -229,6 +236,8 @@ const TXT = {
   upload: 'Excel uploaden', download: 'Excel downloaden', template: 'Leeg sjabloon downloaden', drop: 'Laat het Excel-bestand hier los',
   ref: d => `Peildatum ${d} · project Termisol`,
   st: { exp: 'Verlopen', warn: 'Verloopt snel', soon: 'Binnenkort', ok: 'Geldig', none: 'Geen datum' },
+  es: { active: 'In dienst', start: 'Start binnenkort', left: 'Uit dienst' }, employment: 'Dienstverband', allEs: 'Alle dienstverbanden', inService: 'in dienst',
+  xlLegend: 'Kolom B: ✓ = in dienst · groen = start binnenkort · rood met zwarte rij = uit dienst',
   emp: n => pl(n, 'medewerker', 'medewerkers'), comp: n => pl(n, 'bedrijf', 'bedrijven'),
   days: d => d < 0 ? `${pl(-d, 'dag', 'dagen')} verlopen` : d === 0 ? 'verloopt vandaag' : `nog ${pl(d, 'dag', 'dagen')}`,
   bExp: (n, p, w, wd) => `${n} ${n === 1 ? 'certificaat is' : 'certificaten zijn'} verlopen bij ${pl(p, 'medewerker', 'medewerkers')}${w ? ` · ${w} verlopen binnen ${wd} dagen` : ''}`,
@@ -268,6 +277,8 @@ const TXT = {
   upload: 'Upload Excel', download: 'Download Excel', template: 'Download empty template', drop: 'Drop the Excel file here',
   ref: d => `Reference date ${d} · project Termisol`,
   st: { exp: 'Expired', warn: 'Expiring soon', soon: 'Upcoming', ok: 'Valid', none: 'No date' },
+  es: { active: 'Active', start: 'Starting soon', left: 'Left' }, employment: 'Employment', allEs: 'All employment statuses', inService: 'active',
+  xlLegend: 'Column B: ✓ = active · green = starting soon · red with black row = left',
   emp: n => pl(n, 'employee', 'employees'), comp: n => pl(n, 'company', 'companies'),
   days: d => d < 0 ? `${pl(-d, 'day', 'days')} overdue` : d === 0 ? 'expires today' : `${pl(d, 'day', 'days')} left`,
   bExp: (n, p, w, wd) => `${n} ${n === 1 ? 'certificate has' : 'certificates have'} expired for ${pl(p, 'employee', 'employees')}${w ? ` · ${w} expiring within ${wd} days` : ''}`,
@@ -335,7 +346,7 @@ function save(touch = true) {
   mem = JSON.stringify(state);
   try { localStorage.setItem(KEY, mem); } catch (e) { toast(T.eStore, true); }
 }
-const ui = { q: '', company: '', status: '', sort: 'urgent' };
+const ui = { q: '', company: '', status: '', emp: '', sort: 'urgent' };
 
 /* ---------- Datums ---------- */
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
@@ -368,14 +379,19 @@ function status(k, v) {
   const d = daysLeft(v);
   return d < 0 ? 'exp' : d <= state.settings.warn ? 'warn' : d <= state.settings.soon ? 'soon' : 'ok';
 }
+// Dienstverband: active (in dienst), start (begint binnenkort), left (uit dienst). Uit dienst wordt niet bewaakt.
+const ES = ['active', 'start', 'left'];
+const empOf = r => ES.includes(r.e) ? r.e : 'active';
+const staff = () => state.rows.filter(r => empOf(r) !== 'left');
 function rowStatus(r) {
   let best = 'none';
+  if (empOf(r) === 'left') return best;
   for (const c of COLS) { const s = status(c.k, r.v[c.k]); if (s && RANK[s] < RANK[best]) best = s; }
   return best;
 }
 function allItems() {
   const out = [];
-  for (const r of state.rows) for (const c of COLS) {
+  for (const r of staff()) for (const c of COLS) {
     const s = status(c.k, r.v[c.k]);
     if (s) out.push({ r, c, s, date: r.v[c.k], days: daysLeft(r.v[c.k]) });
   }
@@ -425,7 +441,7 @@ function render() {
   T = TXT[state.lang]; document.documentElement.lang = state.lang; document.body.dataset.drop = T.drop;
   const cur = view === 'medewerker' ? 'medewerkers' : view, on = v => cur === v ? ' class="on" aria-current="page"' : '';
   $('#nav').innerHTML = `<a href="#/"${on('dashboard')}>${T.dashboard}</a>
-    <a href="#/medewerkers"${on('medewerkers')}>${T.employees}${state.rows.length ? ` <span class="badge">${state.rows.length}</span>` : ''}</a>
+    <a href="#/medewerkers"${on('medewerkers')}>${T.employees}${staff().length ? ` <span class="badge">${staff().length}</span>` : ''}</a>
     <a href="#/nieuw"${on('nieuw')}>${T.newEmp}</a>
     <button type="button" class="nl" id="bSettings">${T.settings}</button>
     <button type="button" class="lang" id="bLang" title="${T.otherTitle}" aria-label="${T.otherTitle}">${T.other}</button>`;
@@ -457,10 +473,11 @@ function renderDashboard() {
 
   const kpi = (cls, n, l, s, f) => `<button class="kpi ${cls}" data-filter="${f}"><div class="l">${l}</div><div class="n">${n}</div><div class="s">${s}</div></button>`;
   const comps = {};
-  state.rows.forEach(r => { const k = r.v.A || T.noComp; (comps[k] = comps[k] || { n: 0, exp: 0, warn: 0 }).n++; });
+  const ne = { active: 0, start: 0, left: 0 }; state.rows.forEach(r => ne[empOf(r)]++);
+  staff().forEach(r => { const k = r.v.A || T.noComp; (comps[k] = comps[k] || { n: 0, exp: 0, warn: 0 }).n++; });
   items.forEach(x => { const c = comps[x.r.v.A || T.noComp]; if (x.s === 'exp') c.exp++; else if (x.s === 'warn') c.warn++; });
   h += `<div class="kpis">
-    ${kpi('', state.rows.length, T.employees, T.comp(Object.keys(comps).length), '')}
+    ${kpi('', ne.active + ne.start, T.employees, `${ne.active} ${T.inService}${ne.start ? ` · ${ne.start} ${T.es.start.toLowerCase()}` : ''}${ne.left ? ` · ${ne.left} ${T.es.left.toLowerCase()}` : ''}`, '')}
     ${kpi('exp', cnt.exp, T.st.exp, T.emp(ppl.exp.size), 'exp')}
     ${kpi('warn', cnt.warn, T.within(S.warn), T.emp(ppl.warn.size), 'warn')}
     ${kpi('soon', cnt.soon, T.within(S.soon), T.emp(ppl.soon.size), 'soon')}
@@ -476,6 +493,7 @@ function renderDashboard() {
     <section class="card"><h2>${T.perComp}</h2><table class="mini"><thead><tr><th>${T.thComp}</th><th>${T.thEmp}</th><th>${T.st.exp}</th><th>${T.leShort(S.warn)}</th></tr></thead><tbody>` +
     Object.keys(comps).sort().map(k => `<tr><td>${esc(k)}</td><td>${comps[k].n}</td><td class="${comps[k].exp ? 'x' : ''}">${comps[k].exp}</td><td class="${comps[k].warn ? 'w' : ''}">${comps[k].warn}</td></tr>`).join('') +
     `</tbody></table></section>
+    <section class="card"><h2>${T.employment}</h2><table class="mini"><tbody>${ES.map(k => `<tr><td><span class="pill ${k === 'active' ? 'ok' : k}">${T.es[k]}</span></td><td>${ne[k]}</td></tr>`).join('')}</tbody></table></section>
     <section class="card"><h2>${T.quick}</h2><div class="quick"><a class="btn primary" href="#/nieuw">+ ${T.newEmp}</a><a class="btn" href="#/medewerkers">${T.allEmp}</a></div></section>
   </div></div>` + foot();
   app.innerHTML = h;
@@ -491,6 +509,7 @@ function renderList() {
     <input type="search" id="q" placeholder="${T.search}" value="${esc(ui.q)}" aria-label="${T.search}">
     <select id="fc" aria-label="${T.thComp}"><option value="">${T.allComp}</option>${companies.map(c => `<option${c === ui.company ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
     <select id="fs" aria-label="Status"><option value="">${T.allSt}</option>${STK.map(k => `<option value="${k}"${k === ui.status ? ' selected' : ''}>${T.st[k]}</option>`).join('')}</select>
+    <select id="fe" aria-label="${T.employment}"><option value="">${T.allEs}</option>${ES.map(k => `<option value="${k}"${k === ui.emp ? ' selected' : ''}>${T.es[k]}</option>`).join('')}</select>
     <select id="so" aria-label="Sort"><option value="urgent">${T.sUrg}</option><option value="name"${ui.sort === 'name' ? ' selected' : ''}>${T.sName}</option><option value="company"${ui.sort === 'company' ? ' selected' : ''}>${T.sComp}</option></select></div>
     <div class="tablewrap" id="tw"></div>
     <div class="legend"><span class="pill exp">${T.st.exp}</span><span class="pill warn">${T.le(S.warn)}</span><span class="pill soon">${T.le(S.soon)}</span><span class="pill ok">${T.st.ok}</span></div>
@@ -501,20 +520,20 @@ function renderList() {
 function renderTable() {
   const q = ui.q.trim().toLowerCase();
   let rows = state.rows.map(r => ({ r, s: rowStatus(r) })).filter(x =>
-    (!ui.company || x.r.v.A === ui.company) &&
-    (!ui.status || (ui.status === 'none' ? x.s === 'none' : COLS.some(c => status(c.k, x.r.v[c.k]) === ui.status))) &&
+    (!ui.company || x.r.v.A === ui.company) && (!ui.emp || empOf(x.r) === ui.emp) &&
+    (!ui.status || (ui.status === 'none' ? x.s === 'none' : empOf(x.r) !== 'left' && COLS.some(c => status(c.k, x.r.v[c.k]) === ui.status))) &&
     (!q || ['A', 'C', 'D', 'E', 'G'].some(k => String(x.r.v[k] || '').toLowerCase().includes(q))));
   const nm = x => (String(x.r.v.D || '') + ' ' + String(x.r.v.C || '')).toLowerCase();
   const firstDue = x => Math.min(...COLS.map(c => status(c.k, x.r.v[c.k]) ? daysLeft(x.r.v[c.k]) : 1e9));
   rows.sort(ui.sort === 'name' ? (a, b) => nm(a).localeCompare(nm(b)) :
     ui.sort === 'company' ? (a, b) => String(a.r.v.A || '').localeCompare(String(b.r.v.A || '')) || nm(a).localeCompare(nm(b)) :
-    (a, b) => RANK[a.s] - RANK[b.s] || firstDue(a) - firstDue(b) || nm(a).localeCompare(nm(b)));
+    (a, b) => (empOf(a.r) === 'left') - (empOf(b.r) === 'left') || RANK[a.s] - RANK[b.s] || firstDue(a) - firstDue(b) || nm(a).localeCompare(nm(b)));
   const groups = []; TCOLS.forEach(c => { const g = groups[groups.length - 1]; g && g.g === c.g ? g.n++ : groups.push({ g: c.g, n: 1 }); });
   let h = `<table class="big"><thead><tr class="g"><th class="stick">${T.thEmployee}</th>${groups.map(g => `<th colspan="${g.n}">${esc(gName(g.g))}</th>`).join('')}</tr>
     <tr class="c"><th class="stick">${T.xOfY(rows.length, state.rows.length)}</th>${TCOLS.map(c => `<th>${esc(cLabel(c))}</th>`).join('')}</tr></thead><tbody>`;
-  h += rows.map(({ r, s }) => `<tr data-id="${r.id}" tabindex="0"><td class="stick"><span class="pill ${s}">${T.st[s]}</span><b>${esc(fullName(r))}</b><small>${esc(r.v.A || '')}</small></td>` +
-    TCOLS.map(c => { const v = r.v[c.k], st = status(c.k, v);
-      return st ? `<td><span class="d ${st}" title="${T.days(daysLeft(v))}">${fmt(v)}</span></td>` : `<td${isDate(v) ? ' class="dt"' : ''}>${esc(fmt(v))}</td>`; }).join('') + '</tr>').join('');
+  h += rows.map(({ r, s }) => { const e = empOf(r); return `<tr data-id="${r.id}" tabindex="0" class="${e}"><td class="stick"><span class="pill ${e === 'left' ? 'left' : s}">${e === 'left' ? T.es.left : T.st[s]}</span><b>${esc(fullName(r))}</b><small>${esc(r.v.A || '')}${e === 'start' ? ` · <span style="color:var(--green-d);font-weight:600">${T.es.start}</span>` : ''}</small></td>` +
+    TCOLS.map(c => { const v = r.v[c.k], st = e === 'left' ? null : status(c.k, v);
+      return st ? `<td><span class="d ${st}" title="${T.days(daysLeft(v))}">${fmt(v)}</span></td>` : `<td${isDate(v) ? ' class="dt"' : ''}>${esc(fmt(v))}</td>`; }).join('') + '</tr>'; }).join('');
   if (!rows.length) h += `<tr><td class="stick" style="color:var(--muted)">${T.noRes}</td><td colspan="${TCOLS.length}"></td></tr>`;
   $('#tw').innerHTML = h + '</tbody></table>';
 }
@@ -523,16 +542,17 @@ function renderTable() {
 function renderForm() {
   const r = viewId ? state.rows.find(x => x.id === viewId) : { v: {} };
   const list = k => [...new Set(state.rows.map(x => x.v[k]).filter(Boolean))].sort().map(v => `<option value="${esc(v)}">`).join('');
-  const st = viewId ? rowStatus(r) : null;
+  const st = viewId ? rowStatus(r) : null, emp = viewId ? empOf(r) : 'active';
   let h = head(viewId ? T.editEyebrow : T.title, viewId ? esc(fullName(r)) : T.newEmp, viewId ? esc(r.v.A || '') : T.newSub,
-    `<span class="chip ${st && st !== 'none' ? st : ''}">${viewId ? T.st[st] : T.chipNew}</span><a class="btn" href="#/medewerkers">${T.back}</a>`);
+    `${viewId && emp !== 'active' ? `<span class="chip ${emp}">${T.es[emp]}</span>` : ''}${emp !== 'left' ? `<span class="chip ${st && st !== 'none' ? st : ''}">${viewId ? T.st[st] : T.chipNew}</span>` : ''}<a class="btn" href="#/medewerkers">${T.back}</a>`);
   h += `<form class="form" id="fEmp" novalidate autocomplete="off"><datalist id="dlA">${list('A')}</datalist><datalist id="dlE">${list('E')}</datalist>` +
     GROUP_NAMES.nl.map((_, g) => `<section class="panel"><h2>${esc(gName(g))}</h2><div class="fields">` + COLS.filter(c => c.g === g).map(c => {
       const v = r.v[c.k] || '', dateInput = c.t === 'exp' || c.t === 'date';
       const useDate = dateInput && (v === '' || isDate(v));
+      if (c.k === 'B') return `<label><span>${T.employment}</span><select name="__e">${ES.map(k => `<option value="${k}"${k === emp ? ' selected' : ''}>${T.es[k]}</option>`).join('')}</select></label>`;
       const extra = c.k === 'A' ? ' list="dlA"' : c.k === 'E' ? ' list="dlE"' : '';
       return `<label${FULL[c.k] ? ' class="full"' : ''}><span>${esc(cMain(c))}${c.k === 'C' || c.k === 'D' ? ' <span class="req">*</span>' : ''}${c.h ? ` <i>${esc(cHint(c))}</i>` : ''}</span>` +
-        `<input name="${c.k}" class="${status(c.k, v) || ''}"${extra} ${useDate ? 'type="date"' : `type="text"${c.t !== 'text' ? ` placeholder="${T.textOrDate}"` : ''}`} value="${esc(useDate ? v : fmt(v))}"></label>`;
+        `<input name="${c.k}" class="${emp === 'left' ? '' : status(c.k, v) || ''}"${extra} ${useDate ? 'type="date"' : `type="text"${c.t !== 'text' ? ` placeholder="${T.textOrDate}"` : ''}`} value="${esc(useDate ? v : fmt(v))}"></label>`;
     }).join('') + '</div></section>').join('') +
     `<div class="savebar"><div><span class="hint"><span style="color:var(--exp)">*</span> ${T.reqHint}</span>
       ${viewId ? `<button type="button" class="btn danger" data-act="delete">${T.del}</button>` : ''}
@@ -545,11 +565,12 @@ function renderForm() {
 function submitForm(e) {
   e.preventDefault();
   const f = e.target, v = {};
-  for (const c of COLS) { const raw = f.elements[c.k].value.trim(); if (raw) v[c.k] = c.t === 'text' ? raw : parseText(raw); }
+  for (const c of COLS) { if (c.k === 'B') continue; const raw = f.elements[c.k].value.trim(); if (raw) v[c.k] = c.t === 'text' ? raw : parseText(raw); }
+  const e2 = f.elements.__e.value; if (e2 === 'active') v.B = '✓';
   if (!v.C && !v.D) { f.elements.C.classList.add('bad'); f.elements.D.classList.add('bad'); f.elements.C.focus(); return toast(T.nameReq, true); }
   const dup = findDup(v, state.rows, viewId);
   if (dup && !confirm(T.dupQ(fullName(dup) + (dup.v.A ? ' (' + dup.v.A + ')' : '')))) return;
-  if (viewId) state.rows.find(x => x.id === viewId).v = v; else state.rows.push({ id: newId(), v });
+  if (viewId) { const cur = state.rows.find(x => x.id === viewId); cur.v = v; cur.e = e2; } else state.rows.push({ id: newId(), v, e: e2 });
   if (state.demo && !viewId) state.demo = false;
   save(); toast(T.saved([v.C, v.D].filter(Boolean).join(' ')));
   go(e.submitter && e.submitter.value === 'again' ? '#/nieuw' : '#/medewerkers');
@@ -605,6 +626,33 @@ function cellVal(cell, col) {
   return col.t === 'text' ? String(v).trim() : parseText(v);
 }
 const SUBHEAD = ['planned', 'done', 'valid up'];
+/* Celkleur lezen: zwart / rood / groen (vaste opvulkleur; voorwaardelijke opmaak is niet uit te lezen) */
+const THEME = ['FFFFFF', '000000', 'E7E6E6', '44546A', '4472C4', 'ED7D31', 'A5A5A5', 'FFC000', '5B9BD5', '70AD47'];
+const INDEXED = { 0: '000000', 1: 'FFFFFF', 2: 'FF0000', 3: '00FF00', 8: '000000', 9: 'FFFFFF', 10: 'FF0000', 11: '00FF00', 16: '800000', 17: '008000', 42: 'CCFFCC', 45: 'FF99CC', 50: '339966', 53: 'FF6600', 57: '339966', 58: '003300', 60: '993300', 63: '333333' };
+function fillKind(cell) {
+  const f = cell.fill;
+  if (!f || f.type !== 'pattern' || !f.pattern || f.pattern === 'none') return null;
+  const c = f.fgColor || f.bgColor; if (!c) return null;
+  let hex = c.argb ? String(c.argb).slice(-6) : c.theme != null ? THEME[c.theme] : c.indexed != null ? INDEXED[c.indexed] : null;
+  if (!hex || !/^[0-9a-f]{6}$/i.test(hex)) return null;
+  let [r, g, b] = [0, 2, 4].map(i => parseInt(hex.substr(i, 2), 16) / 255);
+  if (c.tint) [r, g, b] = [r, g, b].map(x => c.tint < 0 ? x * (1 + c.tint) : x + (1 - x) * c.tint);
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  if (l < 0.16) return 'black';
+  if (d < 0.12) return null;
+  const sat = d / (1 - Math.abs(2 * l - 1));
+  let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h = (h * 60 + 360) % 360;
+  if (sat > 0.3 && (h < 18 || h > 338)) return 'red';
+  if (sat > 0.22 && h > 68 && h < 172) return 'green';
+  return null;
+}
+const UNCHECKED = ['', 'nee', 'no', 'n', '0', 'false', 'onwaar', '☐', '¨', 'o', '-', 'x '];
+function isChecked(cell) {
+  let v = cell.value;
+  if (v && typeof v === 'object' && !(v instanceof Date)) v = v.result !== undefined ? v.result : v.richText ? v.richText.map(t => t.text).join('') : v.text;
+  if (typeof v === 'boolean') return v;
+  return !UNCHECKED.includes(String(v == null ? '' : v).trim().toLowerCase());
+}
 let pending = null;
 async function importFile(file) {
   if (!file || !needLib()) return;
@@ -631,8 +679,19 @@ async function importFile(file) {
     let start = hr + 3;
     const sub = read(start), subVals = Object.values(sub);
     if (subVals.length && !sub.A && !sub.C && !sub.D && subVals.every(x => SUBHEAD.includes(String(x).toLowerCase()))) start++;
-    const rows = [];
-    for (let r = start; r <= ws.rowCount; r++) { const v = read(r); if (Object.keys(v).length) rows.push({ id: newId(), v }); }
+    // Dienstverband uit kolom B en de rijkleur: aangevinkt = in dienst, rood of zwarte rij = uit dienst, groen = start binnenkort.
+    // Een lege zwarte rij geldt als scheidingsstreep: alles daaronder is uit dienst, tenzij kolom B iets anders zegt.
+    const rows = []; let below = false;
+    for (let r = start; r <= ws.rowCount; r++) {
+      const v = read(r), row = ws.getRow(r), bCell = row.getCell(off + 2);
+      let black = 0; for (let c = 1; c <= 12; c++) if (c !== 2 && fillKind(row.getCell(off + c)) === 'black') black++;
+      delete v.B;
+      if (!Object.keys(v).length) { if (black >= 3) below = true; continue; }
+      const kind = fillKind(bCell), chk = isChecked(bCell);
+      const e = chk && kind !== 'red' && kind !== 'black' && black < 3 ? 'active' : kind === 'green' ? 'start' : kind === 'red' || kind === 'black' || black >= 3 || below ? 'left' : 'active';
+      if (e === 'active') v.B = '✓';
+      rows.push({ id: newId(), v, e });
+    }
     if (!rows.length) throw new Error(T.eRows(start));
     // Splitsen in nieuw / bestaat al / dubbel binnen het bestand
     const base = state.demo ? [] : state.rows, fresh = [], existing = [], inFile = [];
@@ -659,7 +718,7 @@ $('#dlgImp').addEventListener('close', e => {
 function applyImport(p, update) {
   if (p.replaceDemo) state.rows = [];
   state.rows = state.rows.concat(p.fresh); state.demo = false;
-  if (update) p.existing.forEach(x => Object.assign(x.hit.v, x.r.v));
+  if (update) p.existing.forEach(x => { Object.assign(x.hit.v, x.r.v); if (x.r.e !== 'active') delete x.hit.v.B; x.hit.e = x.r.e; });
   const skip = (update ? 0 : p.existing.length) + p.inFile.length;
   save(); go('#/medewerkers');
   toast(T.rAdd(p.fresh.length) + (update && p.existing.length ? T.rUpd(p.existing.length) : '') + (skip ? T.rSkip(skip) : ''));
@@ -688,13 +747,13 @@ function titleBlock(wb, ws, nCols, title, sub, logo) {
 async function exportXlsx(empty) {
   if (!needLib()) return;
   try {
-    const rows = empty ? [] : state.rows, s = state.settings, N = COLS.length, logo = await logoBuffer();
+    const all = empty ? [] : state.rows, rows = all.filter(r => empOf(r) !== 'left').concat(all.filter(r => empOf(r) === 'left')), nLive = rows.filter(r => empOf(r) !== 'left').length, s = state.settings, N = COLS.length, logo = await logoBuffer();
     const sub = T.xlSub(fmt(todayIso()), s.warn, s.soon);
     const wb = new ExcelJS.Workbook(); wb.creator = 'Northguard Inspection'; wb.created = new Date();
     const ws = wb.addWorksheet(T.xlSheet, { views: [{ state: 'frozen', xSplit: 4, ySplit: H_END, zoomScale: 90 }],
       pageSetup: { orientation: 'landscape', paperSize: 9, fitToPage: true, fitToWidth: 1, fitToHeight: 0, printTitlesRow: `1:${H_END}`, margins: { left: .3, right: .3, top: .4, bottom: .5, header: .2, footer: .2 } },
       headerFooter: { oddFooter: `&LNorthguard Inspection B.V.&C&D&R${T.xlPage}` } });
-    titleBlock(wb, ws, N, T.xlTitle, sub, logo);
+    titleBlock(wb, ws, N, T.xlTitle, sub + ' · ' + T.xlLegend, logo);
     Object.entries(HEAD).forEach(([a, t]) => ws.getCell(a).value = t);
     for (let r = H_TOP; r <= H_END; r++) for (const c of COLS) {
       const cell = ws.getCell(r, c.i + 1);
@@ -718,18 +777,24 @@ async function exportXlsx(empty) {
         cell.font = { name: 'Calibri', size: 10, bold: c.k === 'C' || c.k === 'D' };
         cell.border = border();
         if (n % 2) cell.fill = fill(C.zebra);
+        const e = empOf(r);
+        if (e === 'left') { cell.fill = fill('FF000000'); cell.font = { name: 'Calibri', size: 10, color: { argb: C.white } }; cell.border = border('FF444444'); }
+        if (c.k === 'B') { cell.alignment = { horizontal: 'center', vertical: 'middle' }; cell.value = e === 'active' ? '✓' : null;
+          if (e === 'left') cell.fill = fill('FFFF0000'); else if (e === 'start') cell.fill = fill('FF92D050'); }
       });
     });
-    const lastRow = DATA + Math.max(rows.length, 1) + 300;
-    COLS.filter(c => watched(c.k)).forEach(c => {
-      const a = c.k + DATA, num = `ISNUMBER(${a})`;
+    // Kleuren lopen in Excel mee met vandaag. De zwarte rijen (uit dienst, onderaan) blijven buiten de bewaking.
+    const lastRow = DATA + rows.length + 300, blocks = [[DATA + rows.length, lastRow]];
+    if (nLive) blocks.unshift([DATA, DATA + nLive - 1]);
+    COLS.filter(c => watched(c.k)).forEach(c => blocks.forEach(([r1, r2]) => {
+      const a = c.k + r1, num = `ISNUMBER(${a})`;
       const rule = (f, col, p) => ({ type: 'expression', priority: p, formulae: [f], style: { fill: { type: 'pattern', pattern: 'solid', bgColor: { argb: col[0] } }, font: { bold: true, color: { argb: col[1] } } } });
-      ws.addConditionalFormatting({ ref: `${a}:${c.k}${lastRow}`, rules: [
+      ws.addConditionalFormatting({ ref: `${a}:${c.k}${r2}`, rules: [
         rule(`AND(${num},${a}<TODAY())`, C.exp, 1),
         rule(`AND(${num},${a}>=TODAY(),${a}<=TODAY()+${s.warn})`, C.warn, 2),
         rule(`AND(${num},${a}>TODAY()+${s.warn},${a}<=TODAY()+${s.soon})`, C.soon, 3),
         rule(`AND(${num},${a}>TODAY()+${s.soon})`, C.ok, 4)] });
-    });
+    }));
     ws.autoFilter = { from: { row: H_END, column: 1 }, to: { row: H_END, column: N } };
 
     if (!empty) {
@@ -763,7 +828,7 @@ function demo() {
     ['Marek', 'Przyklad', 'Hulpmonteur', 'Sample Scaffolding Sp.'], ['Tomasz', 'Wzor', 'Monteur', 'Sample Scaffolding Sp.'], ['Ion', 'Exemplu', 'Hulpmonteur', 'Sample Scaffolding Sp.'],
     ['Sara', 'Proef', 'Scaffold inspector', 'Demo Steigerbouw BV'], ['Luca', 'Esempio', 'Monteur', 'Muster Gerüstbau GmbH']];
   const off = [[-12, 400, 250], [18, 700, 60], [300, 500, 800], [75, -3, 120], [600, 200, 27], [150, 900, 365], [45, 320, 500], [1000, 85, -40]];
-  state.rows = P.map((p, i) => ({ id: newId(), v: { A: p[3], B: 'Yes', C: p[0], D: p[1], E: p[2], F: iso(1975 + i * 3, i + 1, 10 + i), G: 'DEMO' + (1000 + i),
+  state.rows = P.map((p, i) => ({ id: newId(), e: i === 5 ? 'start' : i === 7 ? 'left' : 'active', v: { A: p[3], ...(i === 5 || i === 7 ? {} : { B: '✓' }), C: p[0], D: p[1], E: p[2], F: iso(1975 + i * 3, i + 1, 10 + i), G: 'DEMO' + (1000 + i),
     H: 'VCA ' + (i % 3 ? 'Basis' : 'VOL'), I: addDays(off[i][0]), L: 'done', V: addDays(off[i][1]), Z: addDays(off[i][1] + 70), AB: addDays(off[i][2]), AC: 'done',
     AJ: 'DemoBrand', AK: 'H-' + (200 + i), AL: addDays(off[i][2] + 40), AM: 'DemoBrand', AN: 'L-' + (500 + i), AO: addDays(off[i][1] + 15),
     [i % 2 ? 'P' : 'N']: addDays(off[i][0] + 200) } }));
@@ -777,14 +842,14 @@ $('#file').onchange = e => { importFile(e.target.files[0]); e.target.value = '';
 const app = $('#app');
 app.addEventListener('click', e => {
   const act = e.target.closest('[data-act]'); if (act) return actions[act.dataset.act]();
-  const k = e.target.closest('.kpi'); if (k) { ui.status = k.dataset.filter; ui.q = ''; ui.company = ''; return go('#/medewerkers'); }
+  const k = e.target.closest('.kpi'); if (k) { ui.status = k.dataset.filter; ui.q = ''; ui.company = ''; ui.emp = ''; return go('#/medewerkers'); }
   const row = e.target.closest('[data-id]'); if (row) go('#/medewerker/' + row.dataset.id);
 });
 app.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('tr[data-id]')) go('#/medewerker/' + e.target.dataset.id); });
 app.addEventListener('submit', e => { if (e.target.id === 'fEmp') submitForm(e); });
 app.addEventListener('input', e => { if (e.target.id === 'q') { ui.q = e.target.value; renderTable(); } else if (e.target.classList.contains('bad')) document.querySelectorAll('.bad').forEach(x => x.classList.remove('bad')); });
 app.addEventListener('change', e => {
-  if (e.target.id === 'fc') ui.company = e.target.value; else if (e.target.id === 'fs') ui.status = e.target.value; else if (e.target.id === 'so') ui.sort = e.target.value; else return;
+  if (e.target.id === 'fc') ui.company = e.target.value; else if (e.target.id === 'fe') ui.emp = e.target.value; else if (e.target.id === 'fs') ui.status = e.target.value; else if (e.target.id === 'so') ui.sort = e.target.value; else return;
   renderTable();
 });
 let dragN = 0;
